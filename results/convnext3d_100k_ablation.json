@@ -1,0 +1,2964 @@
+{
+  "arch": "convnext3d_100k",
+  "trainable_params_11cls": 101267,
+  "scratch_28": {
+    "organmnist3d": {
+      "runs": [
+        {
+          "best_epoch": 39,
+          "select_metric": "auc",
+          "val": {
+            "loss": 0.02734,
+            "acc": 0.981366,
+            "auc": 0.999958,
+            "macro_f1": 0.981499,
+            "ece": 0.036308,
+            "n_samples": 161
+          },
+          "test": {
+            "loss": 0.269789,
+            "acc": 0.878689,
+            "auc": 0.988157,
+            "macro_f1": 0.897274,
+            "ece": 0.017414,
+            "n_samples": 610
+          },
+          "val_to_test_gap": {
+            "acc_delta": -0.102678,
+            "auc_delta": -0.011801
+          },
+          "test_bootstrap_ci95": {
+            "acc": [
+              0.849098,
+              0.904918
+            ],
+            "auc": [
+              0.982831,
+              0.99204
+            ]
+          },
+          "seed": 42,
+          "trainable_params": 101267,
+          "wall_time_s": 26.1
+        },
+        {
+          "best_epoch": 28,
+          "select_metric": "auc",
+          "val": {
+            "loss": 0.040423,
+            "acc": 0.975155,
+            "auc": 0.999953,
+            "macro_f1": 0.975069,
+            "ece": 0.081979,
+            "n_samples": 161
+          },
+          "test": {
+            "loss": 0.275085,
+            "acc": 0.855738,
+            "auc": 0.98672,
+            "macro_f1": 0.87788,
+            "ece": 0.05323,
+            "n_samples": 610
+          },
+          "val_to_test_gap": {
+            "acc_delta": -0.119418,
+            "auc_delta": -0.013233
+          },
+          "test_bootstrap_ci95": {
+            "acc": [
+              0.82623,
+              0.883648
+            ],
+            "auc": [
+              0.982468,
+              0.990242
+            ]
+          },
+          "seed": 43,
+          "trainable_params": 101267,
+          "wall_time_s": 22.2
+        },
+        {
+          "best_epoch": 43,
+          "select_metric": "auc",
+          "val": {
+            "loss": 0.027404,
+            "acc": 0.987578,
+            "auc": 0.999958,
+            "macro_f1": 0.987749,
+            "ece": 0.040313,
+            "n_samples": 161
+          },
+          "test": {
+            "loss": 0.27599,
+            "acc": 0.872131,
+            "auc": 0.989266,
+            "macro_f1": 0.890498,
+            "ece": 0.034891,
+            "n_samples": 610
+          },
+          "val_to_test_gap": {
+            "acc_delta": -0.115446,
+            "auc_delta": -0.010693
+          },
+          "test_bootstrap_ci95": {
+            "acc": [
+              0.84418,
+              0.898361
+            ],
+            "auc": [
+              0.984514,
+              0.993032
+            ]
+          },
+          "seed": 44,
+          "trainable_params": 101267,
+          "wall_time_s": 22.2
+        }
+      ],
+      "summary": {
+        "n_seeds": 3,
+        "val_acc_mean": 0.981366,
+        "val_auc_mean": 0.999956,
+        "test_acc_mean": 0.868853,
+        "test_acc_std": 0.009652,
+        "test_auc_mean": 0.988048,
+        "test_auc_std": 0.001042,
+        "test_macro_f1_mean": 0.888551,
+        "test_ece_mean": 0.035178,
+        "gap_acc_mean": -0.112514,
+        "gap_auc_mean": -0.011909
+      }
+    },
+    "nodulemnist3d": {
+      "runs": [
+        {
+          "best_epoch": 47,
+          "select_metric": "auc",
+          "val": {
+            "loss": 0.132811,
+            "acc": 0.848485,
+            "auc": 0.870887,
+            "macro_f1": 0.795478,
+            "ece": 0.177307,
+            "n_samples": 165
+          },
+          "test": {
+            "loss": 0.118657,
+            "acc": 0.845161,
+            "auc": 0.895325,
+            "macro_f1": 0.780777,
+            "ece": 0.166621,
+            "n_samples": 310
+          },
+          "val_to_test_gap": {
+            "acc_delta": -0.003324,
+            "auc_delta": 0.024439
+          },
+          "test_bootstrap_ci95": {
+            "acc": [
+              0.803226,
+              0.880645
+            ],
+            "auc": [
+              0.853152,
+              0.92854
+            ]
+          },
+          "seed": 42,
+          "trainable_params": 100646,
+          "wall_time_s": 25.55
+        },
+        {
+          "best_epoch": 58,
+          "select_metric": "auc",
+          "val": {
+            "loss": 0.126633,
+            "acc": 0.860606,
+            "auc": 0.87921,
+            "macro_f1": 0.81184,
+            "ece": 0.18197,
+            "n_samples": 165
+          },
+          "test": {
+            "loss": 0.115611,
+            "acc": 0.858065,
+            "auc": 0.900724,
+            "macro_f1": 0.799045,
+            "ece": 0.176941,
+            "n_samples": 310
+          },
+          "val_to_test_gap": {
+            "acc_delta": -0.002542,
+            "auc_delta": 0.021514
+          },
+          "test_bootstrap_ci95": {
+            "acc": [
+              0.829032,
+              0.9
+            ],
+            "auc": [
+              0.858802,
+              0.939399
+            ]
+          },
+          "seed": 43,
+          "trainable_params": 100646,
+          "wall_time_s": 25.51
+        },
+        {
+          "best_epoch": 48,
+          "select_metric": "auc",
+          "val": {
+            "loss": 0.132712,
+            "acc": 0.848485,
+            "auc": 0.872629,
+            "macro_f1": 0.795478,
+            "ece": 0.161729,
+            "n_samples": 165
+          },
+          "test": {
+            "loss": 0.125143,
+            "acc": 0.835484,
+            "auc": 0.882812,
+            "macro_f1": 0.768219,
+            "ece": 0.171595,
+            "n_samples": 310
+          },
+          "val_to_test_gap": {
+            "acc_delta": -0.013001,
+            "auc_delta": 0.010184
+          },
+          "test_bootstrap_ci95": {
+            "acc": [
+              0.796774,
+              0.867984
+            ],
+            "auc": [
+              0.836566,
+              0.929355
+            ]
+          },
+          "seed": 44,
+          "trainable_params": 100646,
+          "wall_time_s": 25.31
+        }
+      ],
+      "summary": {
+        "n_seeds": 3,
+        "val_acc_mean": 0.852525,
+        "val_auc_mean": 0.874242,
+        "test_acc_mean": 0.846237,
+        "test_acc_std": 0.00925,
+        "test_auc_mean": 0.892954,
+        "test_auc_std": 0.007502,
+        "test_macro_f1_mean": 0.78268,
+        "test_ece_mean": 0.171719,
+        "gap_acc_mean": -0.006289,
+        "gap_auc_mean": 0.018712
+      }
+    },
+    "fracturemnist3d": {
+      "runs": [
+        {
+          "best_epoch": 58,
+          "select_metric": "auc",
+          "val": {
+            "loss": 0.55126,
+            "acc": 0.281553,
+            "auc": 0.560271,
+            "macro_f1": 0.273623,
+            "ece": 0.109989,
+            "n_samples": 103
+          },
+          "test": {
+            "loss": 0.544534,
+            "acc": 0.329167,
+            "auc": 0.565382,
+            "macro_f1": 0.330389,
+            "ece": 0.059299,
+            "n_samples": 240
+          },
+          "val_to_test_gap": {
+            "acc_delta": 0.047613,
+            "auc_delta": 0.005111
+          },
+          "test_bootstrap_ci95": {
+            "acc": [
+              0.274688,
+              0.3875
+            ],
+            "auc": [
+              0.524695,
+              0.61931
+            ]
+          },
+          "seed": 42,
+          "trainable_params": 100715,
+          "wall_time_s": 22.34
+        },
+        {
+          "best_epoch": 51,
+          "select_metric": "auc",
+          "val": {
+            "loss": 0.550851,
+            "acc": 0.330097,
+            "auc": 0.592482,
+            "macro_f1": 0.324843,
+            "ece": 0.098294,
+            "n_samples": 103
+          },
+          "test": {
+            "loss": 0.53918,
+            "acc": 0.333333,
+            "auc": 0.618,
+            "macro_f1": 0.326593,
+            "ece": 0.056332,
+            "n_samples": 240
+          },
+          "val_to_test_gap": {
+            "acc_delta": 0.003236,
+            "auc_delta": 0.025517
+          },
+          "test_bootstrap_ci95": {
+            "acc": [
+              0.274896,
+              0.400208
+            ],
+            "auc": [
+              0.575114,
+              0.662333
+            ]
+          },
+          "seed": 43,
+          "trainable_params": 100715,
+          "wall_time_s": 22.44
+        },
+        {
+          "best_epoch": 60,
+          "select_metric": "auc",
+          "val": {
+            "loss": 0.549035,
+            "acc": 0.359223,
+            "auc": 0.564697,
+            "macro_f1": 0.35054,
+            "ece": 0.02441,
+            "n_samples": 103
+          },
+          "test": {
+            "loss": 0.541854,
+            "acc": 0.395833,
+            "auc": 0.573801,
+            "macro_f1": 0.39195,
+            "ece": 0.030392,
+            "n_samples": 240
+          },
+          "val_to_test_gap": {
+            "acc_delta": 0.03661,
+            "auc_delta": 0.009103
+          },
+          "test_bootstrap_ci95": {
+            "acc": [
+              0.341667,
+              0.445938
+            ],
+            "auc": [
+              0.525732,
+              0.611902
+            ]
+          },
+          "seed": 44,
+          "trainable_params": 100715,
+          "wall_time_s": 22.41
+        }
+      ],
+      "summary": {
+        "n_seeds": 3,
+        "val_acc_mean": 0.323624,
+        "val_auc_mean": 0.572483,
+        "test_acc_mean": 0.352778,
+        "test_acc_std": 0.030492,
+        "test_auc_mean": 0.585728,
+        "test_auc_std": 0.023077,
+        "test_macro_f1_mean": 0.349644,
+        "test_ece_mean": 0.048674,
+        "gap_acc_mean": 0.029153,
+        "gap_auc_mean": 0.013244
+      }
+    },
+    "adrenalmnist3d": {
+      "runs": [
+        {
+          "best_epoch": 45,
+          "select_metric": "auc",
+          "val": {
+            "loss": 0.184277,
+            "acc": 0.806122,
+            "auc": 0.797249,
+            "macro_f1": 0.564444,
+            "ece": 0.141979,
+            "n_samples": 98
+          },
+          "test": {
+            "loss": 0.197248,
+            "acc": 0.788591,
+            "auc": 0.824315,
+            "macro_f1": 0.519539,
+            "ece": 0.100883,
+            "n_samples": 298
+          },
+          "val_to_test_gap": {
+            "acc_delta": -0.017532,
+            "auc_delta": 0.027066
+          },
+          "test_bootstrap_ci95": {
+            "acc": [
+              0.75151,
+              0.832299
+            ],
+            "auc": [
+              0.768283,
+              0.877372
+            ]
+          },
+          "seed": 42,
+          "trainable_params": 100646,
+          "wall_time_s": 25.31
+        },
+        {
+          "best_epoch": 56,
+          "select_metric": "auc",
+          "val": {
+            "loss": 0.174087,
+            "acc": 0.857143,
+            "auc": 0.763756,
+            "macro_f1": 0.724498,
+            "ece": 0.165473,
+            "n_samples": 98
+          },
+          "test": {
+            "loss": 0.187782,
+            "acc": 0.798658,
+            "auc": 0.819695,
+            "macro_f1": 0.55747,
+            "ece": 0.118341,
+            "n_samples": 298
+          },
+          "val_to_test_gap": {
+            "acc_delta": -0.058485,
+            "auc_delta": 0.055939
+          },
+          "test_bootstrap_ci95": {
+            "acc": [
+              0.751678,
+              0.835654
+            ],
+            "auc": [
+              0.763857,
+              0.871954
+            ]
+          },
+          "seed": 43,
+          "trainable_params": 100646,
+          "wall_time_s": 25.38
+        },
+        {
+          "best_epoch": 60,
+          "select_metric": "auc",
+          "val": {
+            "loss": 0.185942,
+            "acc": 0.77551,
+            "auc": 0.735646,
+            "macro_f1": 0.436782,
+            "ece": 0.154577,
+            "n_samples": 98
+          },
+          "test": {
+            "loss": 0.183045,
+            "acc": 0.768456,
+            "auc": 0.785457,
+            "macro_f1": 0.434535,
+            "ece": 0.176056,
+            "n_samples": 298
+          },
+          "val_to_test_gap": {
+            "acc_delta": -0.007054,
+            "auc_delta": 0.049811
+          },
+          "test_bootstrap_ci95": {
+            "acc": [
+              0.718121,
+              0.812164
+            ],
+            "auc": [
+              0.718715,
+              0.842343
+            ]
+          },
+          "seed": 44,
+          "trainable_params": 100646,
+          "wall_time_s": 25.19
+        }
+      ],
+      "summary": {
+        "n_seeds": 3,
+        "val_acc_mean": 0.812925,
+        "val_auc_mean": 0.76555,
+        "test_acc_mean": 0.785235,
+        "test_acc_std": 0.012556,
+        "test_auc_mean": 0.809822,
+        "test_auc_std": 0.017332,
+        "test_macro_f1_mean": 0.503848,
+        "test_ece_mean": 0.13176,
+        "gap_acc_mean": -0.02769,
+        "gap_auc_mean": 0.044272
+      }
+    },
+    "vesselmnist3d": {
+      "runs": [
+        {
+          "best_epoch": 32,
+          "select_metric": "auc",
+          "val": {
+            "loss": 0.11426,
+            "acc": 0.884817,
+            "auc": 0.779451,
+            "macro_f1": 0.469444,
+            "ece": 0.207868,
+            "n_samples": 191
+          },
+          "test": {
+            "loss": 0.113342,
+            "acc": 0.887435,
+            "auc": 0.678466,
+            "macro_f1": 0.47018,
+            "ece": 0.214484,
+            "n_samples": 382
+          },
+          "val_to_test_gap": {
+            "acc_delta": 0.002618,
+            "auc_delta": -0.100985
+          },
+          "test_bootstrap_ci95": {
+            "acc": [
+              0.858573,
+              0.918914
+            ],
+            "auc": [
+              0.614155,
+              0.746809
+            ]
+          },
+          "seed": 42,
+          "trainable_params": 100646,
+          "wall_time_s": 28.53
+        },
+        {
+          "best_epoch": 52,
+          "select_metric": "auc",
+          "val": {
+            "loss": 0.12056,
+            "acc": 0.86911,
+            "auc": 0.79263,
+            "macro_f1": 0.561162,
+            "ece": 0.122848,
+            "n_samples": 191
+          },
+          "test": {
+            "loss": 0.119682,
+            "acc": 0.863874,
+            "auc": 0.743637,
+            "macro_f1": 0.529735,
+            "ece": 0.132295,
+            "n_samples": 382
+          },
+          "val_to_test_gap": {
+            "acc_delta": -0.005236,
+            "auc_delta": -0.048993
+          },
+          "test_bootstrap_ci95": {
+            "acc": [
+              0.827225,
+              0.898037
+            ],
+            "auc": [
+              0.677375,
+              0.795149
+            ]
+          },
+          "seed": 43,
+          "trainable_params": 100646,
+          "wall_time_s": 28.26
+        },
+        {
+          "best_epoch": 48,
+          "select_metric": "auc",
+          "val": {
+            "loss": 0.107108,
+            "acc": 0.890052,
+            "auc": 0.836471,
+            "macro_f1": 0.51423,
+            "ece": 0.169466,
+            "n_samples": 191
+          },
+          "test": {
+            "loss": 0.107476,
+            "acc": 0.871728,
+            "auc": 0.762708,
+            "macro_f1": 0.503277,
+            "ece": 0.15788,
+            "n_samples": 382
+          },
+          "val_to_test_gap": {
+            "acc_delta": -0.018325,
+            "auc_delta": -0.073763
+          },
+          "test_bootstrap_ci95": {
+            "acc": [
+              0.837631,
+              0.905759
+            ],
+            "auc": [
+              0.710398,
+              0.819573
+            ]
+          },
+          "seed": 44,
+          "trainable_params": 100646,
+          "wall_time_s": 28.74
+        }
+      ],
+      "summary": {
+        "n_seeds": 3,
+        "val_acc_mean": 0.881326,
+        "val_auc_mean": 0.802851,
+        "test_acc_mean": 0.874346,
+        "test_acc_std": 0.009795,
+        "test_auc_mean": 0.72827,
+        "test_auc_std": 0.036067,
+        "test_macro_f1_mean": 0.501064,
+        "test_ece_mean": 0.16822,
+        "gap_acc_mean": -0.006981,
+        "gap_auc_mean": -0.07458
+      }
+    },
+    "synapsemnist3d": {
+      "runs": [
+        {
+          "best_epoch": 50,
+          "select_metric": "auc",
+          "val": {
+            "loss": 0.209349,
+            "acc": 0.728814,
+            "auc": 0.543282,
+            "macro_f1": 0.421569,
+            "ece": 0.170806,
+            "n_samples": 177
+          },
+          "test": {
+            "loss": 0.208986,
+            "acc": 0.730114,
+            "auc": 0.495126,
+            "macro_f1": 0.422003,
+            "ece": 0.1721,
+            "n_samples": 352
+          },
+          "val_to_test_gap": {
+            "acc_delta": 0.0013,
+            "auc_delta": -0.048156
+          },
+          "test_bootstrap_ci95": {
+            "acc": [
+              0.681747,
+              0.77848
+            ],
+            "auc": [
+              0.42268,
+              0.564547
+            ]
+          },
+          "seed": 42,
+          "trainable_params": 100646,
+          "wall_time_s": 27.06
+        },
+        {
+          "best_epoch": 32,
+          "select_metric": "auc",
+          "val": {
+            "loss": 0.209328,
+            "acc": 0.728814,
+            "auc": 0.534803,
+            "macro_f1": 0.421569,
+            "ece": 0.174804,
+            "n_samples": 177
+          },
+          "test": {
+            "loss": 0.208978,
+            "acc": 0.730114,
+            "auc": 0.529244,
+            "macro_f1": 0.422003,
+            "ece": 0.176115,
+            "n_samples": 352
+          },
+          "val_to_test_gap": {
+            "acc_delta": 0.0013,
+            "auc_delta": -0.005559
+          },
+          "test_bootstrap_ci95": {
+            "acc": [
+              0.687358,
+              0.778409
+            ],
+            "auc": [
+              0.471925,
+              0.584612
+            ]
+          },
+          "seed": 43,
+          "trainable_params": 100646,
+          "wall_time_s": 26.61
+        },
+        {
+          "best_epoch": 14,
+          "select_metric": "auc",
+          "val": {
+            "loss": 0.209266,
+            "acc": 0.728814,
+            "auc": 0.601583,
+            "macro_f1": 0.421569,
+            "ece": 0.168132,
+            "n_samples": 177
+          },
+          "test": {
+            "loss": 0.209061,
+            "acc": 0.730114,
+            "auc": 0.473766,
+            "macro_f1": 0.422003,
+            "ece": 0.16938,
+            "n_samples": 352
+          },
+          "val_to_test_gap": {
+            "acc_delta": 0.0013,
+            "auc_delta": -0.127817
+          },
+          "test_bootstrap_ci95": {
+            "acc": [
+              0.681818,
+              0.775568
+            ],
+            "auc": [
+              0.409541,
+              0.523579
+            ]
+          },
+          "seed": 44,
+          "trainable_params": 100646,
+          "wall_time_s": 26.48
+        }
+      ],
+      "summary": {
+        "n_seeds": 3,
+        "val_acc_mean": 0.728814,
+        "val_auc_mean": 0.559889,
+        "test_acc_mean": 0.730114,
+        "test_acc_std": 0.0,
+        "test_auc_mean": 0.499379,
+        "test_auc_std": 0.022848,
+        "test_macro_f1_mean": 0.422003,
+        "test_ece_mean": 0.172532,
+        "gap_acc_mean": 0.0013,
+        "gap_auc_mean": -0.060511
+      }
+    }
+  },
+  "scratch_64": {
+    "organmnist3d": {
+      "runs": [
+        {
+          "best_epoch": 45,
+          "select_metric": "auc",
+          "val": {
+            "loss": 0.020818,
+            "acc": 0.993789,
+            "auc": 1.0,
+            "macro_f1": 0.993878,
+            "ece": 0.073172,
+            "n_samples": 161
+          },
+          "test": {
+            "loss": 0.169749,
+            "acc": 0.913115,
+            "auc": 0.99348,
+            "macro_f1": 0.927409,
+            "ece": 0.070323,
+            "n_samples": 610
+          },
+          "val_to_test_gap": {
+            "acc_delta": -0.080674,
+            "auc_delta": -0.00652
+          },
+          "test_bootstrap_ci95": {
+            "acc": [
+              0.890164,
+              0.932828
+            ],
+            "auc": [
+              0.990001,
+              0.996336
+            ]
+          },
+          "seed": 42,
+          "trainable_params": 101267,
+          "wall_time_s": 211.03
+        },
+        {
+          "best_epoch": 37,
+          "select_metric": "auc",
+          "val": {
+            "loss": 0.036134,
+            "acc": 0.987578,
+            "auc": 1.0,
+            "macro_f1": 0.987649,
+            "ece": 0.087862,
+            "n_samples": 161
+          },
+          "test": {
+            "loss": 0.179796,
+            "acc": 0.896721,
+            "auc": 0.992934,
+            "macro_f1": 0.912309,
+            "ece": 0.107746,
+            "n_samples": 610
+          },
+          "val_to_test_gap": {
+            "acc_delta": -0.090856,
+            "auc_delta": -0.007066
+          },
+          "test_bootstrap_ci95": {
+            "acc": [
+              0.872131,
+              0.922951
+            ],
+            "auc": [
+              0.988878,
+              0.996034
+            ]
+          },
+          "seed": 43,
+          "trainable_params": 101267,
+          "wall_time_s": 198.46
+        },
+        {
+          "best_epoch": 35,
+          "select_metric": "auc",
+          "val": {
+            "loss": 0.039894,
+            "acc": 0.993789,
+            "auc": 1.0,
+            "macro_f1": 0.9937,
+            "ece": 0.115505,
+            "n_samples": 161
+          },
+          "test": {
+            "loss": 0.190213,
+            "acc": 0.888525,
+            "auc": 0.99176,
+            "macro_f1": 0.905748,
+            "ece": 0.083944,
+            "n_samples": 610
+          },
+          "val_to_test_gap": {
+            "acc_delta": -0.105264,
+            "auc_delta": -0.00824
+          },
+          "test_bootstrap_ci95": {
+            "acc": [
+              0.863934,
+              0.914754
+            ],
+            "auc": [
+              0.987848,
+              0.99469
+            ]
+          },
+          "seed": 44,
+          "trainable_params": 101267,
+          "wall_time_s": 193.55
+        }
+      ],
+      "summary": {
+        "n_seeds": 3,
+        "val_acc_mean": 0.991719,
+        "val_auc_mean": 1.0,
+        "test_acc_mean": 0.899454,
+        "test_acc_std": 0.010223,
+        "test_auc_mean": 0.992725,
+        "test_auc_std": 0.000718,
+        "test_macro_f1_mean": 0.915155,
+        "test_ece_mean": 0.087338,
+        "gap_acc_mean": -0.092265,
+        "gap_auc_mean": -0.007275
+      }
+    },
+    "nodulemnist3d": {
+      "runs": [
+        {
+          "best_epoch": 40,
+          "select_metric": "auc",
+          "val": {
+            "loss": 0.14591,
+            "acc": 0.836364,
+            "auc": 0.836043,
+            "macro_f1": 0.767059,
+            "ece": 0.161913,
+            "n_samples": 165
+          },
+          "test": {
+            "loss": 0.13833,
+            "acc": 0.812903,
+            "auc": 0.844639,
+            "macro_f1": 0.717739,
+            "ece": 0.171723,
+            "n_samples": 310
+          },
+          "val_to_test_gap": {
+            "acc_delta": -0.02346,
+            "auc_delta": 0.008596
+          },
+          "test_bootstrap_ci95": {
+            "acc": [
+              0.767742,
+              0.845242
+            ],
+            "auc": [
+              0.78012,
+              0.895996
+            ]
+          },
+          "seed": 42,
+          "trainable_params": 100646,
+          "wall_time_s": 178.19
+        },
+        {
+          "best_epoch": 10,
+          "select_metric": "auc",
+          "val": {
+            "loss": 0.186822,
+            "acc": 0.812121,
+            "auc": 0.835269,
+            "macro_f1": 0.715975,
+            "ece": 0.27003,
+            "n_samples": 165
+          },
+          "test": {
+            "loss": 0.181996,
+            "acc": 0.809677,
+            "auc": 0.729294,
+            "macro_f1": 0.651081,
+            "ece": 0.26545,
+            "n_samples": 310
+          },
+          "val_to_test_gap": {
+            "acc_delta": -0.002444,
+            "auc_delta": -0.105975
+          },
+          "test_bootstrap_ci95": {
+            "acc": [
+              0.757984,
+              0.858065
+            ],
+            "auc": [
+              0.665407,
+              0.809186
+            ]
+          },
+          "seed": 43,
+          "trainable_params": 100646,
+          "wall_time_s": 178.19
+        },
+        {
+          "best_epoch": 41,
+          "select_metric": "auc",
+          "val": {
+            "loss": 0.143912,
+            "acc": 0.836364,
+            "auc": 0.839721,
+            "macro_f1": 0.767059,
+            "ece": 0.171135,
+            "n_samples": 165
+          },
+          "test": {
+            "loss": 0.135153,
+            "acc": 0.812903,
+            "auc": 0.853595,
+            "macro_f1": 0.720877,
+            "ece": 0.199263,
+            "n_samples": 310
+          },
+          "val_to_test_gap": {
+            "acc_delta": -0.02346,
+            "auc_delta": 0.013874
+          },
+          "test_bootstrap_ci95": {
+            "acc": [
+              0.764516,
+              0.854919
+            ],
+            "auc": [
+              0.793853,
+              0.900846
+            ]
+          },
+          "seed": 44,
+          "trainable_params": 100646,
+          "wall_time_s": 179.51
+        }
+      ],
+      "summary": {
+        "n_seeds": 3,
+        "val_acc_mean": 0.828283,
+        "val_auc_mean": 0.837011,
+        "test_acc_mean": 0.811828,
+        "test_acc_std": 0.001521,
+        "test_auc_mean": 0.809176,
+        "test_auc_std": 0.056603,
+        "test_macro_f1_mean": 0.696566,
+        "test_ece_mean": 0.212145,
+        "gap_acc_mean": -0.016455,
+        "gap_auc_mean": -0.027835
+      }
+    },
+    "fracturemnist3d": {
+      "runs": [
+        {
+          "best_epoch": 48,
+          "select_metric": "auc",
+          "val": {
+            "loss": 0.521907,
+            "acc": 0.533981,
+            "auc": 0.659783,
+            "macro_f1": 0.502366,
+            "ece": 0.155371,
+            "n_samples": 103
+          },
+          "test": {
+            "loss": 0.526606,
+            "acc": 0.520833,
+            "auc": 0.654086,
+            "macro_f1": 0.451243,
+            "ece": 0.140561,
+            "n_samples": 240
+          },
+          "val_to_test_gap": {
+            "acc_delta": -0.013147,
+            "auc_delta": -0.005697
+          },
+          "test_bootstrap_ci95": {
+            "acc": [
+              0.449896,
+              0.591771
+            ],
+            "auc": [
+              0.591955,
+              0.705521
+            ]
+          },
+          "seed": 42,
+          "trainable_params": 100715,
+          "wall_time_s": 157.16
+        },
+        {
+          "best_epoch": 29,
+          "select_metric": "auc",
+          "val": {
+            "loss": 0.548055,
+            "acc": 0.407767,
+            "auc": 0.680019,
+            "macro_f1": 0.198582,
+            "ece": 0.0302,
+            "n_samples": 103
+          },
+          "test": {
+            "loss": 0.547357,
+            "acc": 0.391667,
+            "auc": 0.626327,
+            "macro_f1": 0.214656,
+            "ece": 0.023773,
+            "n_samples": 240
+          },
+          "val_to_test_gap": {
+            "acc_delta": -0.0161,
+            "auc_delta": -0.053692
+          },
+          "test_bootstrap_ci95": {
+            "acc": [
+              0.333125,
+              0.454167
+            ],
+            "auc": [
+              0.587102,
+              0.677056
+            ]
+          },
+          "seed": 43,
+          "trainable_params": 100715,
+          "wall_time_s": 157.14
+        },
+        {
+          "best_epoch": 50,
+          "select_metric": "auc",
+          "val": {
+            "loss": 0.509788,
+            "acc": 0.436893,
+            "auc": 0.657537,
+            "macro_f1": 0.437879,
+            "ece": 0.076931,
+            "n_samples": 103
+          },
+          "test": {
+            "loss": 0.508244,
+            "acc": 0.466667,
+            "auc": 0.625388,
+            "macro_f1": 0.462912,
+            "ece": 0.063462,
+            "n_samples": 240
+          },
+          "val_to_test_gap": {
+            "acc_delta": 0.029773,
+            "auc_delta": -0.032148
+          },
+          "test_bootstrap_ci95": {
+            "acc": [
+              0.408229,
+              0.525
+            ],
+            "auc": [
+              0.578027,
+              0.673898
+            ]
+          },
+          "seed": 44,
+          "trainable_params": 100715,
+          "wall_time_s": 156.73
+        }
+      ],
+      "summary": {
+        "n_seeds": 3,
+        "val_acc_mean": 0.459547,
+        "val_auc_mean": 0.66578,
+        "test_acc_mean": 0.459722,
+        "test_acc_std": 0.05296,
+        "test_auc_mean": 0.635267,
+        "test_auc_std": 0.013313,
+        "test_macro_f1_mean": 0.37627,
+        "test_ece_mean": 0.075932,
+        "gap_acc_mean": 0.000175,
+        "gap_auc_mean": -0.030512
+      }
+    },
+    "adrenalmnist3d": {
+      "runs": [
+        {
+          "best_epoch": 44,
+          "select_metric": "auc",
+          "val": {
+            "loss": 0.164395,
+            "acc": 0.836735,
+            "auc": 0.837919,
+            "macro_f1": 0.685141,
+            "ece": 0.1435,
+            "n_samples": 98
+          },
+          "test": {
+            "loss": 0.170348,
+            "acc": 0.798658,
+            "auc": 0.893424,
+            "macro_f1": 0.55747,
+            "ece": 0.16891,
+            "n_samples": 298
+          },
+          "val_to_test_gap": {
+            "acc_delta": -0.038077,
+            "auc_delta": 0.055506
+          },
+          "test_bootstrap_ci95": {
+            "acc": [
+              0.755034,
+              0.845638
+            ],
+            "auc": [
+              0.857795,
+              0.934953
+            ]
+          },
+          "seed": 42,
+          "trainable_params": 100646,
+          "wall_time_s": 178.83
+        },
+        {
+          "best_epoch": 51,
+          "select_metric": "auc",
+          "val": {
+            "loss": 0.180957,
+            "acc": 0.77551,
+            "auc": 0.755981,
+            "macro_f1": 0.436782,
+            "ece": 0.148899,
+            "n_samples": 98
+          },
+          "test": {
+            "loss": 0.183648,
+            "acc": 0.768456,
+            "auc": 0.752484,
+            "macro_f1": 0.434535,
+            "ece": 0.162102,
+            "n_samples": 298
+          },
+          "val_to_test_gap": {
+            "acc_delta": -0.007054,
+            "auc_delta": -0.003497
+          },
+          "test_bootstrap_ci95": {
+            "acc": [
+              0.721309,
+              0.805453
+            ],
+            "auc": [
+              0.682087,
+              0.821933
+            ]
+          },
+          "seed": 43,
+          "trainable_params": 100646,
+          "wall_time_s": 178.75
+        },
+        {
+          "best_epoch": 55,
+          "select_metric": "auc",
+          "val": {
+            "loss": 0.189713,
+            "acc": 0.77551,
+            "auc": 0.728469,
+            "macro_f1": 0.436782,
+            "ece": 0.185714,
+            "n_samples": 98
+          },
+          "test": {
+            "loss": 0.192488,
+            "acc": 0.768456,
+            "auc": 0.719606,
+            "macro_f1": 0.434535,
+            "ece": 0.177862,
+            "n_samples": 298
+          },
+          "val_to_test_gap": {
+            "acc_delta": -0.007054,
+            "auc_delta": -0.008863
+          },
+          "test_bootstrap_ci95": {
+            "acc": [
+              0.718121,
+              0.812164
+            ],
+            "auc": [
+              0.665318,
+              0.776339
+            ]
+          },
+          "seed": 44,
+          "trainable_params": 100646,
+          "wall_time_s": 178.89
+        }
+      ],
+      "summary": {
+        "n_seeds": 3,
+        "val_acc_mean": 0.795918,
+        "val_auc_mean": 0.774123,
+        "test_acc_mean": 0.778523,
+        "test_acc_std": 0.014237,
+        "test_auc_mean": 0.788505,
+        "test_auc_std": 0.075394,
+        "test_macro_f1_mean": 0.475513,
+        "test_ece_mean": 0.169625,
+        "gap_acc_mean": -0.017395,
+        "gap_auc_mean": 0.014382
+      }
+    },
+    "vesselmnist3d": {
+      "runs": [
+        {
+          "best_epoch": 39,
+          "select_metric": "auc",
+          "val": {
+            "loss": 0.124189,
+            "acc": 0.884817,
+            "auc": 0.778107,
+            "macro_f1": 0.469444,
+            "ece": 0.233013,
+            "n_samples": 191
+          },
+          "test": {
+            "loss": 0.114683,
+            "acc": 0.887435,
+            "auc": 0.682308,
+            "macro_f1": 0.47018,
+            "ece": 0.237134,
+            "n_samples": 382
+          },
+          "val_to_test_gap": {
+            "acc_delta": 0.002618,
+            "auc_delta": -0.095799
+          },
+          "test_bootstrap_ci95": {
+            "acc": [
+              0.858573,
+              0.918914
+            ],
+            "auc": [
+              0.619643,
+              0.751683
+            ]
+          },
+          "seed": 42,
+          "trainable_params": 100646,
+          "wall_time_s": 186.32
+        },
+        {
+          "best_epoch": 53,
+          "select_metric": "auc",
+          "val": {
+            "loss": 0.123433,
+            "acc": 0.884817,
+            "auc": 0.786982,
+            "macro_f1": 0.469444,
+            "ece": 0.215509,
+            "n_samples": 191
+          },
+          "test": {
+            "loss": 0.113925,
+            "acc": 0.887435,
+            "auc": 0.686081,
+            "macro_f1": 0.47018,
+            "ece": 0.223097,
+            "n_samples": 382
+          },
+          "val_to_test_gap": {
+            "acc_delta": 0.002618,
+            "auc_delta": -0.100901
+          },
+          "test_bootstrap_ci95": {
+            "acc": [
+              0.855955,
+              0.924149
+            ],
+            "auc": [
+              0.608025,
+              0.755995
+            ]
+          },
+          "seed": 43,
+          "trainable_params": 100646,
+          "wall_time_s": 131.62
+        },
+        {
+          "best_epoch": 52,
+          "select_metric": "auc",
+          "val": {
+            "loss": 0.100339,
+            "acc": 0.884817,
+            "auc": 0.835126,
+            "macro_f1": 0.469444,
+            "ece": 0.196331,
+            "n_samples": 191
+          },
+          "test": {
+            "loss": 0.111233,
+            "acc": 0.887435,
+            "auc": 0.69963,
+            "macro_f1": 0.47018,
+            "ece": 0.215292,
+            "n_samples": 382
+          },
+          "val_to_test_gap": {
+            "acc_delta": 0.002618,
+            "auc_delta": -0.135497
+          },
+          "test_bootstrap_ci95": {
+            "acc": [
+              0.853403,
+              0.91623
+            ],
+            "auc": [
+              0.63706,
+              0.769011
+            ]
+          },
+          "seed": 44,
+          "trainable_params": 100646,
+          "wall_time_s": 119.37
+        }
+      ],
+      "summary": {
+        "n_seeds": 3,
+        "val_acc_mean": 0.884817,
+        "val_auc_mean": 0.800072,
+        "test_acc_mean": 0.887435,
+        "test_acc_std": 0.0,
+        "test_auc_mean": 0.68934,
+        "test_auc_std": 0.007438,
+        "test_macro_f1_mean": 0.47018,
+        "test_ece_mean": 0.225174,
+        "gap_acc_mean": 0.002618,
+        "gap_auc_mean": -0.110732
+      }
+    },
+    "synapsemnist3d": {
+      "runs": [
+        {
+          "best_epoch": 2,
+          "select_metric": "auc",
+          "val": {
+            "loss": 0.211966,
+            "acc": 0.728814,
+            "auc": 0.58624,
+            "macro_f1": 0.421569,
+            "ece": 0.207659,
+            "n_samples": 177
+          },
+          "test": {
+            "loss": 0.212265,
+            "acc": 0.730114,
+            "auc": 0.515912,
+            "macro_f1": 0.422003,
+            "ece": 0.2092,
+            "n_samples": 352
+          },
+          "val_to_test_gap": {
+            "acc_delta": 0.0013,
+            "auc_delta": -0.070328
+          },
+          "test_bootstrap_ci95": {
+            "acc": [
+              0.681747,
+              0.77848
+            ],
+            "auc": [
+              0.444396,
+              0.590218
+            ]
+          },
+          "seed": 42,
+          "trainable_params": 100646,
+          "wall_time_s": 109.61
+        },
+        {
+          "best_epoch": 1,
+          "select_metric": "auc",
+          "val": {
+            "loss": 0.20903,
+            "acc": 0.728814,
+            "auc": 0.577519,
+            "macro_f1": 0.421569,
+            "ece": 0.179917,
+            "n_samples": 177
+          },
+          "test": {
+            "loss": 0.20893,
+            "acc": 0.730114,
+            "auc": 0.535818,
+            "macro_f1": 0.422003,
+            "ece": 0.181892,
+            "n_samples": 352
+          },
+          "val_to_test_gap": {
+            "acc_delta": 0.0013,
+            "auc_delta": -0.041701
+          },
+          "test_bootstrap_ci95": {
+            "acc": [
+              0.687358,
+              0.778409
+            ],
+            "auc": [
+              0.472809,
+              0.596708
+            ]
+          },
+          "seed": 43,
+          "trainable_params": 100646,
+          "wall_time_s": 109.43
+        },
+        {
+          "best_epoch": 3,
+          "select_metric": "auc",
+          "val": {
+            "loss": 0.209445,
+            "acc": 0.728814,
+            "auc": 0.526647,
+            "macro_f1": 0.421569,
+            "ece": 0.166875,
+            "n_samples": 177
+          },
+          "test": {
+            "loss": 0.209315,
+            "acc": 0.730114,
+            "auc": 0.461786,
+            "macro_f1": 0.422003,
+            "ece": 0.168082,
+            "n_samples": 352
+          },
+          "val_to_test_gap": {
+            "acc_delta": 0.0013,
+            "auc_delta": -0.064861
+          },
+          "test_bootstrap_ci95": {
+            "acc": [
+              0.681818,
+              0.775568
+            ],
+            "auc": [
+              0.402907,
+              0.523142
+            ]
+          },
+          "seed": 44,
+          "trainable_params": 100646,
+          "wall_time_s": 109.48
+        }
+      ],
+      "summary": {
+        "n_seeds": 3,
+        "val_acc_mean": 0.728814,
+        "val_auc_mean": 0.563469,
+        "test_acc_mean": 0.730114,
+        "test_acc_std": 0.0,
+        "test_auc_mean": 0.504505,
+        "test_auc_std": 0.031281,
+        "test_macro_f1_mean": 0.422003,
+        "test_ece_mean": 0.186391,
+        "gap_acc_mean": 0.0013,
+        "gap_auc_mean": -0.058963
+      }
+    }
+  },
+  "medfound_3d": {
+    "stage_28": {
+      "best_epoch": 33,
+      "best_mean_val_auc": 0.782258,
+      "multitask_test": {
+        "adrenalmnist3d": {
+          "best_epoch": 33,
+          "val": {
+            "loss": 0.0,
+            "acc": 0.77551,
+            "auc": 0.758373,
+            "macro_f1": 0.436782,
+            "ece": 0.208695,
+            "n_samples": 98
+          },
+          "test": {
+            "loss": 0.0,
+            "acc": 0.775168,
+            "auc": 0.791279,
+            "macro_f1": 0.464359,
+            "ece": 0.164828,
+            "n_samples": 298
+          },
+          "val_to_test_gap": {
+            "acc_delta": -0.000342,
+            "auc_delta": 0.032906
+          },
+          "test_bootstrap_ci95": {
+            "acc": [
+              0.73146,
+              0.822148
+            ],
+            "auc": [
+              0.733846,
+              0.84452
+            ]
+          }
+        },
+        "fracturemnist3d": {
+          "best_epoch": 33,
+          "val": {
+            "loss": 0.0,
+            "acc": 0.485437,
+            "auc": 0.691344,
+            "macro_f1": 0.361889,
+            "ece": 0.113962,
+            "n_samples": 103
+          },
+          "test": {
+            "loss": 0.0,
+            "acc": 0.441667,
+            "auc": 0.610475,
+            "macro_f1": 0.350092,
+            "ece": 0.069066,
+            "n_samples": 240
+          },
+          "val_to_test_gap": {
+            "acc_delta": -0.04377,
+            "auc_delta": -0.080869
+          },
+          "test_bootstrap_ci95": {
+            "acc": [
+              0.3875,
+              0.508333
+            ],
+            "auc": [
+              0.550269,
+              0.661317
+            ]
+          }
+        },
+        "nodulemnist3d": {
+          "best_epoch": 33,
+          "val": {
+            "loss": 0.0,
+            "acc": 0.860606,
+            "auc": 0.831978,
+            "macro_f1": 0.805195,
+            "ece": 0.194783,
+            "n_samples": 165
+          },
+          "test": {
+            "loss": 0.0,
+            "acc": 0.822581,
+            "auc": 0.821456,
+            "macro_f1": 0.710285,
+            "ece": 0.168573,
+            "n_samples": 310
+          },
+          "val_to_test_gap": {
+            "acc_delta": -0.038025,
+            "auc_delta": -0.010522
+          },
+          "test_bootstrap_ci95": {
+            "acc": [
+              0.777419,
+              0.861371
+            ],
+            "auc": [
+              0.764099,
+              0.871976
+            ]
+          }
+        },
+        "organmnist3d": {
+          "best_epoch": 33,
+          "val": {
+            "loss": 0.0,
+            "acc": 0.975155,
+            "auc": 0.99887,
+            "macro_f1": 0.975579,
+            "ece": 0.086467,
+            "n_samples": 161
+          },
+          "test": {
+            "loss": 0.0,
+            "acc": 0.827869,
+            "auc": 0.985454,
+            "macro_f1": 0.854011,
+            "ece": 0.077702,
+            "n_samples": 610
+          },
+          "val_to_test_gap": {
+            "acc_delta": -0.147286,
+            "auc_delta": -0.013416
+          },
+          "test_bootstrap_ci95": {
+            "acc": [
+              0.788443,
+              0.857377
+            ],
+            "auc": [
+              0.980436,
+              0.989699
+            ]
+          }
+        },
+        "synapsemnist3d": {
+          "best_epoch": 33,
+          "val": {
+            "loss": 0.0,
+            "acc": 0.728814,
+            "auc": 0.669574,
+            "macro_f1": 0.421569,
+            "ece": 0.137251,
+            "n_samples": 177
+          },
+          "test": {
+            "loss": 0.0,
+            "acc": 0.730114,
+            "auc": 0.644768,
+            "macro_f1": 0.422003,
+            "ece": 0.129871,
+            "n_samples": 352
+          },
+          "val_to_test_gap": {
+            "acc_delta": 0.0013,
+            "auc_delta": -0.024806
+          },
+          "test_bootstrap_ci95": {
+            "acc": [
+              0.681747,
+              0.77848
+            ],
+            "auc": [
+              0.576143,
+              0.709889
+            ]
+          }
+        },
+        "vesselmnist3d": {
+          "best_epoch": 33,
+          "val": {
+            "loss": 0.0,
+            "acc": 0.863874,
+            "auc": 0.74341,
+            "macro_f1": 0.498991,
+            "ece": 0.229057,
+            "n_samples": 191
+          },
+          "test": {
+            "loss": 0.0,
+            "acc": 0.874346,
+            "auc": 0.661384,
+            "macro_f1": 0.504754,
+            "ece": 0.223303,
+            "n_samples": 382
+          },
+          "val_to_test_gap": {
+            "acc_delta": 0.010472,
+            "auc_delta": -0.082026
+          },
+          "test_bootstrap_ci95": {
+            "acc": [
+              0.842866,
+              0.908377
+            ],
+            "auc": [
+              0.583872,
+              0.730493
+            ]
+          }
+        }
+      }
+    },
+    "stage_64": {
+      "best_epoch": 14,
+      "best_mean_val_auc": 0.784481,
+      "multitask_test": {
+        "adrenalmnist3d": {
+          "best_epoch": 14,
+          "val": {
+            "loss": 0.0,
+            "acc": 0.826531,
+            "auc": 0.793062,
+            "macro_f1": 0.655998,
+            "ece": 0.183504,
+            "n_samples": 98
+          },
+          "test": {
+            "loss": 0.0,
+            "acc": 0.802013,
+            "auc": 0.854186,
+            "macro_f1": 0.569522,
+            "ece": 0.181545,
+            "n_samples": 298
+          },
+          "val_to_test_gap": {
+            "acc_delta": -0.024518,
+            "auc_delta": 0.061124
+          },
+          "test_bootstrap_ci95": {
+            "acc": [
+              0.761745,
+              0.849077
+            ],
+            "auc": [
+              0.809998,
+              0.899531
+            ]
+          }
+        },
+        "fracturemnist3d": {
+          "best_epoch": 14,
+          "val": {
+            "loss": 0.0,
+            "acc": 0.485437,
+            "auc": 0.670967,
+            "macro_f1": 0.466301,
+            "ece": 0.089141,
+            "n_samples": 103
+          },
+          "test": {
+            "loss": 0.0,
+            "acc": 0.495833,
+            "auc": 0.611174,
+            "macro_f1": 0.456437,
+            "ece": 0.102542,
+            "n_samples": 240
+          },
+          "val_to_test_gap": {
+            "acc_delta": 0.010396,
+            "auc_delta": -0.059793
+          },
+          "test_bootstrap_ci95": {
+            "acc": [
+              0.433229,
+              0.558542
+            ],
+            "auc": [
+              0.55749,
+              0.665479
+            ]
+          }
+        },
+        "nodulemnist3d": {
+          "best_epoch": 14,
+          "val": {
+            "loss": 0.0,
+            "acc": 0.836364,
+            "auc": 0.828107,
+            "macro_f1": 0.767059,
+            "ece": 0.210352,
+            "n_samples": 165
+          },
+          "test": {
+            "loss": 0.0,
+            "acc": 0.803226,
+            "auc": 0.759464,
+            "macro_f1": 0.682819,
+            "ece": 0.173038,
+            "n_samples": 310
+          },
+          "val_to_test_gap": {
+            "acc_delta": -0.033138,
+            "auc_delta": -0.068643
+          },
+          "test_bootstrap_ci95": {
+            "acc": [
+              0.758065,
+              0.845242
+            ],
+            "auc": [
+              0.686855,
+              0.824061
+            ]
+          }
+        },
+        "organmnist3d": {
+          "best_epoch": 14,
+          "val": {
+            "loss": 0.0,
+            "acc": 0.987578,
+            "auc": 0.999747,
+            "macro_f1": 0.987579,
+            "ece": 0.106673,
+            "n_samples": 161
+          },
+          "test": {
+            "loss": 0.0,
+            "acc": 0.885246,
+            "auc": 0.993101,
+            "macro_f1": 0.904658,
+            "ece": 0.085202,
+            "n_samples": 610
+          },
+          "val_to_test_gap": {
+            "acc_delta": -0.102332,
+            "auc_delta": -0.006646
+          },
+          "test_bootstrap_ci95": {
+            "acc": [
+              0.860656,
+              0.911516
+            ],
+            "auc": [
+              0.990165,
+              0.995424
+            ]
+          }
+        },
+        "synapsemnist3d": {
+          "best_epoch": 14,
+          "val": {
+            "loss": 0.0,
+            "acc": 0.740113,
+            "auc": 0.635013,
+            "macro_f1": 0.497407,
+            "ece": 0.166248,
+            "n_samples": 177
+          },
+          "test": {
+            "loss": 0.0,
+            "acc": 0.738636,
+            "auc": 0.655171,
+            "macro_f1": 0.463841,
+            "ece": 0.165453,
+            "n_samples": 352
+          },
+          "val_to_test_gap": {
+            "acc_delta": -0.001477,
+            "auc_delta": 0.020158
+          },
+          "test_bootstrap_ci95": {
+            "acc": [
+              0.687429,
+              0.786932
+            ],
+            "auc": [
+              0.588808,
+              0.728595
+            ]
+          }
+        },
+        "vesselmnist3d": {
+          "best_epoch": 14,
+          "val": {
+            "loss": 0.0,
+            "acc": 0.890052,
+            "auc": 0.779989,
+            "macro_f1": 0.550588,
+            "ece": 0.272225,
+            "n_samples": 191
+          },
+          "test": {
+            "loss": 0.0,
+            "acc": 0.879581,
+            "auc": 0.679769,
+            "macro_f1": 0.467967,
+            "ece": 0.259427,
+            "n_samples": 382
+          },
+          "val_to_test_gap": {
+            "acc_delta": -0.010471,
+            "auc_delta": -0.10022
+          },
+          "test_bootstrap_ci95": {
+            "acc": [
+              0.85072,
+              0.910995
+            ],
+            "auc": [
+              0.613088,
+              0.75447
+            ]
+          }
+        }
+      }
+    },
+    "ft_64": {
+      "organmnist3d": {
+        "runs": [
+          {
+            "best_epoch": 15,
+            "select_metric": "auc",
+            "val": {
+              "loss": 0.030486,
+              "acc": 0.981366,
+              "auc": 0.999914,
+              "macro_f1": 0.9818,
+              "ece": 0.065526,
+              "n_samples": 161
+            },
+            "test": {
+              "loss": 0.171138,
+              "acc": 0.901639,
+              "auc": 0.993925,
+              "macro_f1": 0.918226,
+              "ece": 0.044931,
+              "n_samples": 610
+            },
+            "val_to_test_gap": {
+              "acc_delta": -0.079727,
+              "auc_delta": -0.005988
+            },
+            "test_bootstrap_ci95": {
+              "acc": [
+                0.87541,
+                0.92459
+              ],
+              "auc": [
+                0.990555,
+                0.996455
+              ]
+            },
+            "seed": 42,
+            "trainable_params": 101267,
+            "wall_time_s": 63.8
+          },
+          {
+            "best_epoch": 8,
+            "select_metric": "auc",
+            "val": {
+              "loss": 0.030234,
+              "acc": 0.981366,
+              "auc": 0.999914,
+              "macro_f1": 0.981198,
+              "ece": 0.082441,
+              "n_samples": 161
+            },
+            "test": {
+              "loss": 0.181603,
+              "acc": 0.893443,
+              "auc": 0.993137,
+              "macro_f1": 0.910111,
+              "ece": 0.066302,
+              "n_samples": 610
+            },
+            "val_to_test_gap": {
+              "acc_delta": -0.087924,
+              "auc_delta": -0.006776
+            },
+            "test_bootstrap_ci95": {
+              "acc": [
+                0.865533,
+                0.914754
+              ],
+              "auc": [
+                0.990005,
+                0.995857
+              ]
+            },
+            "seed": 43,
+            "trainable_params": 101267,
+            "wall_time_s": 63.7
+          },
+          {
+            "best_epoch": 13,
+            "select_metric": "auc",
+            "val": {
+              "loss": 0.030734,
+              "acc": 0.981366,
+              "auc": 0.999914,
+              "macro_f1": 0.981198,
+              "ece": 0.068739,
+              "n_samples": 161
+            },
+            "test": {
+              "loss": 0.170955,
+              "acc": 0.901639,
+              "auc": 0.993786,
+              "macro_f1": 0.918409,
+              "ece": 0.052399,
+              "n_samples": 610
+            },
+            "val_to_test_gap": {
+              "acc_delta": -0.079727,
+              "auc_delta": -0.006127
+            },
+            "test_bootstrap_ci95": {
+              "acc": [
+                0.877049,
+                0.927869
+              ],
+              "auc": [
+                0.990561,
+                0.996184
+              ]
+            },
+            "seed": 44,
+            "trainable_params": 101267,
+            "wall_time_s": 63.68
+          }
+        ],
+        "summary": {
+          "n_seeds": 3,
+          "val_acc_mean": 0.981366,
+          "val_auc_mean": 0.999914,
+          "test_acc_mean": 0.898907,
+          "test_acc_std": 0.003864,
+          "test_auc_mean": 0.993616,
+          "test_auc_std": 0.000343,
+          "test_macro_f1_mean": 0.915582,
+          "test_ece_mean": 0.054544,
+          "gap_acc_mean": -0.082459,
+          "gap_auc_mean": -0.006297
+        }
+      },
+      "nodulemnist3d": {
+        "runs": [
+          {
+            "best_epoch": 31,
+            "select_metric": "auc",
+            "val": {
+              "loss": 0.14097,
+              "acc": 0.836364,
+              "auc": 0.848045,
+              "macro_f1": 0.767059,
+              "ece": 0.180533,
+              "n_samples": 165
+            },
+            "test": {
+              "loss": 0.132857,
+              "acc": 0.829032,
+              "auc": 0.858359,
+              "macro_f1": 0.734465,
+              "ece": 0.165984,
+              "n_samples": 310
+            },
+            "val_to_test_gap": {
+              "acc_delta": -0.007331,
+              "auc_delta": 0.010314
+            },
+            "test_bootstrap_ci95": {
+              "acc": [
+                0.777339,
+                0.864516
+              ],
+              "auc": [
+                0.799375,
+                0.905209
+              ]
+            },
+            "seed": 42,
+            "trainable_params": 100646,
+            "wall_time_s": 74.26
+          },
+          {
+            "best_epoch": 9,
+            "select_metric": "auc",
+            "val": {
+              "loss": 0.142801,
+              "acc": 0.842424,
+              "auc": 0.846109,
+              "macro_f1": 0.764286,
+              "ece": 0.212865,
+              "n_samples": 165
+            },
+            "test": {
+              "loss": 0.14571,
+              "acc": 0.819355,
+              "auc": 0.804497,
+              "macro_f1": 0.69905,
+              "ece": 0.170763,
+              "n_samples": 310
+            },
+            "val_to_test_gap": {
+              "acc_delta": -0.023069,
+              "auc_delta": -0.041612
+            },
+            "test_bootstrap_ci95": {
+              "acc": [
+                0.777419,
+                0.861452
+              ],
+              "auc": [
+                0.737894,
+                0.865794
+              ]
+            },
+            "seed": 43,
+            "trainable_params": 100646,
+            "wall_time_s": 74.4
+          },
+          {
+            "best_epoch": 29,
+            "select_metric": "auc",
+            "val": {
+              "loss": 0.142109,
+              "acc": 0.848485,
+              "auc": 0.839334,
+              "macro_f1": 0.780129,
+              "ece": 0.173022,
+              "n_samples": 165
+            },
+            "test": {
+              "loss": 0.134401,
+              "acc": 0.829032,
+              "auc": 0.857724,
+              "macro_f1": 0.731233,
+              "ece": 0.173408,
+              "n_samples": 310
+            },
+            "val_to_test_gap": {
+              "acc_delta": -0.019453,
+              "auc_delta": 0.018389
+            },
+            "test_bootstrap_ci95": {
+              "acc": [
+                0.787016,
+                0.867742
+              ],
+              "auc": [
+                0.796019,
+                0.904581
+              ]
+            },
+            "seed": 44,
+            "trainable_params": 100646,
+            "wall_time_s": 74.17
+          }
+        ],
+        "summary": {
+          "n_seeds": 3,
+          "val_acc_mean": 0.842424,
+          "val_auc_mean": 0.844496,
+          "test_acc_mean": 0.825806,
+          "test_acc_std": 0.004562,
+          "test_auc_mean": 0.840193,
+          "test_auc_std": 0.025242,
+          "test_macro_f1_mean": 0.721583,
+          "test_ece_mean": 0.170052,
+          "gap_acc_mean": -0.016618,
+          "gap_auc_mean": -0.004303
+        }
+      },
+      "fracturemnist3d": {
+        "runs": [
+          {
+            "best_epoch": 2,
+            "select_metric": "auc",
+            "val": {
+              "loss": 0.512592,
+              "acc": 0.475728,
+              "auc": 0.671561,
+              "macro_f1": 0.451012,
+              "ece": 0.078122,
+              "n_samples": 103
+            },
+            "test": {
+              "loss": 0.525098,
+              "acc": 0.470833,
+              "auc": 0.612268,
+              "macro_f1": 0.434678,
+              "ece": 0.075913,
+              "n_samples": 240
+            },
+            "val_to_test_gap": {
+              "acc_delta": -0.004895,
+              "auc_delta": -0.059293
+            },
+            "test_bootstrap_ci95": {
+              "acc": [
+                0.408229,
+                0.533542
+              ],
+              "auc": [
+                0.557173,
+                0.667699
+              ]
+            },
+            "seed": 42,
+            "trainable_params": 100715,
+            "wall_time_s": 64.42
+          },
+          {
+            "best_epoch": 5,
+            "select_metric": "auc",
+            "val": {
+              "loss": 0.51099,
+              "acc": 0.514563,
+              "auc": 0.683454,
+              "macro_f1": 0.494505,
+              "ece": 0.112037,
+              "n_samples": 103
+            },
+            "test": {
+              "loss": 0.525017,
+              "acc": 0.508333,
+              "auc": 0.600424,
+              "macro_f1": 0.459065,
+              "ece": 0.108887,
+              "n_samples": 240
+            },
+            "val_to_test_gap": {
+              "acc_delta": -0.00623,
+              "auc_delta": -0.08303
+            },
+            "test_bootstrap_ci95": {
+              "acc": [
+                0.441667,
+                0.566771
+              ],
+              "auc": [
+                0.552764,
+                0.649617
+              ]
+            },
+            "seed": 43,
+            "trainable_params": 100715,
+            "wall_time_s": 64.39
+          },
+          {
+            "best_epoch": 3,
+            "select_metric": "auc",
+            "val": {
+              "loss": 0.511925,
+              "acc": 0.475728,
+              "auc": 0.674851,
+              "macro_f1": 0.459041,
+              "ece": 0.077147,
+              "n_samples": 103
+            },
+            "test": {
+              "loss": 0.524283,
+              "acc": 0.483333,
+              "auc": 0.610558,
+              "macro_f1": 0.445556,
+              "ece": 0.087685,
+              "n_samples": 240
+            },
+            "val_to_test_gap": {
+              "acc_delta": 0.007605,
+              "auc_delta": -0.064293
+            },
+            "test_bootstrap_ci95": {
+              "acc": [
+                0.416563,
+                0.541771
+              ],
+              "auc": [
+                0.554877,
+                0.661038
+              ]
+            },
+            "seed": 44,
+            "trainable_params": 100715,
+            "wall_time_s": 64.48
+          }
+        ],
+        "summary": {
+          "n_seeds": 3,
+          "val_acc_mean": 0.488673,
+          "val_auc_mean": 0.676622,
+          "test_acc_mean": 0.4875,
+          "test_acc_std": 0.01559,
+          "test_auc_mean": 0.60775,
+          "test_auc_std": 0.005227,
+          "test_macro_f1_mean": 0.446433,
+          "test_ece_mean": 0.090828,
+          "gap_acc_mean": -0.001173,
+          "gap_auc_mean": -0.068872
+        }
+      },
+      "adrenalmnist3d": {
+        "runs": [
+          {
+            "best_epoch": 8,
+            "select_metric": "auc",
+            "val": {
+              "loss": 0.177729,
+              "acc": 0.816327,
+              "auc": 0.805622,
+              "macro_f1": 0.600905,
+              "ece": 0.124856,
+              "n_samples": 98
+            },
+            "test": {
+              "loss": 0.178535,
+              "acc": 0.788591,
+              "auc": 0.867983,
+              "macro_f1": 0.519539,
+              "ece": 0.149736,
+              "n_samples": 298
+            },
+            "val_to_test_gap": {
+              "acc_delta": -0.027736,
+              "auc_delta": 0.062361
+            },
+            "test_bootstrap_ci95": {
+              "acc": [
+                0.748322,
+                0.83557
+              ],
+              "auc": [
+                0.824275,
+                0.916966
+              ]
+            },
+            "seed": 42,
+            "trainable_params": 100646,
+            "wall_time_s": 73.69
+          },
+          {
+            "best_epoch": 27,
+            "select_metric": "auc",
+            "val": {
+              "loss": 0.182876,
+              "acc": 0.836735,
+              "auc": 0.805024,
+              "macro_f1": 0.685141,
+              "ece": 0.119032,
+              "n_samples": 98
+            },
+            "test": {
+              "loss": 0.181574,
+              "acc": 0.798658,
+              "auc": 0.877919,
+              "macro_f1": 0.55747,
+              "ece": 0.121192,
+              "n_samples": 298
+            },
+            "val_to_test_gap": {
+              "acc_delta": -0.038077,
+              "auc_delta": 0.072895
+            },
+            "test_bootstrap_ci95": {
+              "acc": [
+                0.75495,
+                0.838926
+              ],
+              "auc": [
+                0.831321,
+                0.920167
+              ]
+            },
+            "seed": 43,
+            "trainable_params": 100646,
+            "wall_time_s": 73.51
+          },
+          {
+            "best_epoch": 19,
+            "select_metric": "auc",
+            "val": {
+              "loss": 0.177073,
+              "acc": 0.826531,
+              "auc": 0.808014,
+              "macro_f1": 0.655998,
+              "ece": 0.12462,
+              "n_samples": 98
+            },
+            "test": {
+              "loss": 0.175156,
+              "acc": 0.798658,
+              "auc": 0.875134,
+              "macro_f1": 0.55747,
+              "ece": 0.134861,
+              "n_samples": 298
+            },
+            "val_to_test_gap": {
+              "acc_delta": -0.027873,
+              "auc_delta": 0.06712
+            },
+            "test_bootstrap_ci95": {
+              "acc": [
+                0.744966,
+                0.842282
+              ],
+              "auc": [
+                0.831049,
+                0.913527
+              ]
+            },
+            "seed": 44,
+            "trainable_params": 100646,
+            "wall_time_s": 73.77
+          }
+        ],
+        "summary": {
+          "n_seeds": 3,
+          "val_acc_mean": 0.826531,
+          "val_auc_mean": 0.80622,
+          "test_acc_mean": 0.795302,
+          "test_acc_std": 0.004746,
+          "test_auc_mean": 0.873679,
+          "test_auc_std": 0.004185,
+          "test_macro_f1_mean": 0.544826,
+          "test_ece_mean": 0.135263,
+          "gap_acc_mean": -0.031229,
+          "gap_auc_mean": 0.067459
+        }
+      },
+      "vesselmnist3d": {
+        "runs": [
+          {
+            "best_epoch": 35,
+            "select_metric": "auc",
+            "val": {
+              "loss": 0.078808,
+              "acc": 0.874346,
+              "auc": 0.907746,
+              "macro_f1": 0.732867,
+              "ece": 0.150065,
+              "n_samples": 191
+            },
+            "test": {
+              "loss": 0.092014,
+              "acc": 0.848168,
+              "auc": 0.849352,
+              "macro_f1": 0.682342,
+              "ece": 0.133467,
+              "n_samples": 382
+            },
+            "val_to_test_gap": {
+              "acc_delta": -0.026178,
+              "auc_delta": -0.058394
+            },
+            "test_bootstrap_ci95": {
+              "acc": [
+                0.816754,
+                0.879581
+              ],
+              "auc": [
+                0.793703,
+                0.911362
+              ]
+            },
+            "seed": 42,
+            "trainable_params": 100646,
+            "wall_time_s": 86.24
+          },
+          {
+            "best_epoch": 32,
+            "select_metric": "auc",
+            "val": {
+              "loss": 0.076577,
+              "acc": 0.879581,
+              "auc": 0.911512,
+              "macro_f1": 0.748064,
+              "ece": 0.148155,
+              "n_samples": 191
+            },
+            "test": {
+              "loss": 0.094483,
+              "acc": 0.850785,
+              "auc": 0.840571,
+              "macro_f1": 0.690266,
+              "ece": 0.133094,
+              "n_samples": 382
+            },
+            "val_to_test_gap": {
+              "acc_delta": -0.028796,
+              "auc_delta": -0.070941
+            },
+            "test_bootstrap_ci95": {
+              "acc": [
+                0.82199,
+                0.890052
+              ],
+              "auc": [
+                0.779768,
+                0.889591
+              ]
+            },
+            "seed": 43,
+            "trainable_params": 100646,
+            "wall_time_s": 86.46
+          },
+          {
+            "best_epoch": 38,
+            "select_metric": "auc",
+            "val": {
+              "loss": 0.077851,
+              "acc": 0.879581,
+              "auc": 0.908284,
+              "macro_f1": 0.739767,
+              "ece": 0.155532,
+              "n_samples": 191
+            },
+            "test": {
+              "loss": 0.091155,
+              "acc": 0.848168,
+              "auc": 0.854771,
+              "macro_f1": 0.692021,
+              "ece": 0.126899,
+              "n_samples": 382
+            },
+            "val_to_test_gap": {
+              "acc_delta": -0.031414,
+              "auc_delta": -0.053513
+            },
+            "test_bootstrap_ci95": {
+              "acc": [
+                0.816688,
+                0.884817
+              ],
+              "auc": [
+                0.791657,
+                0.906601
+              ]
+            },
+            "seed": 44,
+            "trainable_params": 100646,
+            "wall_time_s": 86.16
+          }
+        ],
+        "summary": {
+          "n_seeds": 3,
+          "val_acc_mean": 0.877836,
+          "val_auc_mean": 0.909181,
+          "test_acc_mean": 0.84904,
+          "test_acc_std": 0.001234,
+          "test_auc_mean": 0.848231,
+          "test_auc_std": 0.005851,
+          "test_macro_f1_mean": 0.68821,
+          "test_ece_mean": 0.131153,
+          "gap_acc_mean": -0.028796,
+          "gap_auc_mean": -0.060949
+        }
+      },
+      "synapsemnist3d": {
+        "runs": [
+          {
+            "best_epoch": 39,
+            "select_metric": "auc",
+            "val": {
+              "loss": 0.188434,
+              "acc": 0.745763,
+              "auc": 0.736273,
+              "macro_f1": 0.619355,
+              "ece": 0.140129,
+              "n_samples": 177
+            },
+            "test": {
+              "loss": 0.192114,
+              "acc": 0.741477,
+              "auc": 0.745484,
+              "macro_f1": 0.596488,
+              "ece": 0.120237,
+              "n_samples": 352
+            },
+            "val_to_test_gap": {
+              "acc_delta": -0.004285,
+              "auc_delta": 0.009212
+            },
+            "test_bootstrap_ci95": {
+              "acc": [
+                0.69027,
+                0.789773
+              ],
+              "auc": [
+                0.691292,
+                0.802484
+              ]
+            },
+            "seed": 42,
+            "trainable_params": 100646,
+            "wall_time_s": 79.32
+          },
+          {
+            "best_epoch": 22,
+            "select_metric": "auc",
+            "val": {
+              "loss": 0.185552,
+              "acc": 0.745763,
+              "auc": 0.736757,
+              "macro_f1": 0.619355,
+              "ece": 0.140164,
+              "n_samples": 177
+            },
+            "test": {
+              "loss": 0.190263,
+              "acc": 0.747159,
+              "auc": 0.735613,
+              "macro_f1": 0.613497,
+              "ece": 0.127857,
+              "n_samples": 352
+            },
+            "val_to_test_gap": {
+              "acc_delta": 0.001396,
+              "auc_delta": -0.001144
+            },
+            "test_bootstrap_ci95": {
+              "acc": [
+                0.701705,
+                0.789844
+              ],
+              "auc": [
+                0.672948,
+                0.78868
+              ]
+            },
+            "seed": 43,
+            "trainable_params": 100646,
+            "wall_time_s": 79.15
+          },
+          {
+            "best_epoch": 39,
+            "select_metric": "auc",
+            "val": {
+              "loss": 0.186446,
+              "acc": 0.740113,
+              "auc": 0.745155,
+              "macro_f1": 0.607046,
+              "ece": 0.155935,
+              "n_samples": 177
+            },
+            "test": {
+              "loss": 0.193873,
+              "acc": 0.747159,
+              "auc": 0.736637,
+              "macro_f1": 0.609489,
+              "ece": 0.117558,
+              "n_samples": 352
+            },
+            "val_to_test_gap": {
+              "acc_delta": 0.007046,
+              "auc_delta": -0.008518
+            },
+            "test_bootstrap_ci95": {
+              "acc": [
+                0.701705,
+                0.792685
+              ],
+              "auc": [
+                0.673334,
+                0.797185
+              ]
+            },
+            "seed": 44,
+            "trainable_params": 100646,
+            "wall_time_s": 79.15
+          }
+        ],
+        "summary": {
+          "n_seeds": 3,
+          "val_acc_mean": 0.74388,
+          "val_auc_mean": 0.739395,
+          "test_acc_mean": 0.745265,
+          "test_acc_std": 0.002679,
+          "test_auc_mean": 0.739245,
+          "test_auc_std": 0.004432,
+          "test_macro_f1_mean": 0.606491,
+          "test_ece_mean": 0.121884,
+          "gap_acc_mean": 0.001386,
+          "gap_auc_mean": -0.00015
+        }
+      }
+    }
+  },
+  "diagnostics": {
+    "scanner_brightness_ood_28": {
+      "organmnist3d": {
+        "-0.20": {
+          "loss": 0.0,
+          "acc": 0.855738,
+          "auc": 0.986826,
+          "macro_f1": 0.87136,
+          "ece": 0.055521,
+          "n_samples": 610
+        },
+        "-0.10": {
+          "loss": 0.0,
+          "acc": 0.870492,
+          "auc": 0.987831,
+          "macro_f1": 0.889954,
+          "ece": 0.044649,
+          "n_samples": 610
+        },
+        "+0.00": {
+          "loss": 0.0,
+          "acc": 0.878689,
+          "auc": 0.988157,
+          "macro_f1": 0.897274,
+          "ece": 0.017414,
+          "n_samples": 610
+        },
+        "+0.10": {
+          "loss": 0.0,
+          "acc": 0.880328,
+          "auc": 0.988558,
+          "macro_f1": 0.896951,
+          "ece": 0.031686,
+          "n_samples": 610
+        },
+        "+0.20": {
+          "loss": 0.0,
+          "acc": 0.867213,
+          "auc": 0.98827,
+          "macro_f1": 0.885071,
+          "ece": 0.031338,
+          "n_samples": 610
+        }
+      },
+      "nodulemnist3d": {
+        "-0.20": {
+          "loss": 0.0,
+          "acc": 0.858065,
+          "auc": 0.875127,
+          "macro_f1": 0.78341,
+          "ece": 0.178457,
+          "n_samples": 310
+        },
+        "-0.10": {
+          "loss": 0.0,
+          "acc": 0.851613,
+          "auc": 0.886623,
+          "macro_f1": 0.787798,
+          "ece": 0.166574,
+          "n_samples": 310
+        },
+        "+0.00": {
+          "loss": 0.0,
+          "acc": 0.845161,
+          "auc": 0.895325,
+          "macro_f1": 0.780777,
+          "ece": 0.166621,
+          "n_samples": 310
+        },
+        "+0.10": {
+          "loss": 0.0,
+          "acc": 0.845161,
+          "auc": 0.89685,
+          "macro_f1": 0.778571,
+          "ece": 0.165504,
+          "n_samples": 310
+        },
+        "+0.20": {
+          "loss": 0.0,
+          "acc": 0.845161,
+          "auc": 0.89577,
+          "macro_f1": 0.776294,
+          "ece": 0.174875,
+          "n_samples": 310
+        }
+      },
+      "adrenalmnist3d": {
+        "-0.20": {
+          "loss": 0.0,
+          "acc": 0.788591,
+          "auc": 0.824378,
+          "macro_f1": 0.519539,
+          "ece": 0.100786,
+          "n_samples": 298
+        },
+        "-0.10": {
+          "loss": 0.0,
+          "acc": 0.788591,
+          "auc": 0.824315,
+          "macro_f1": 0.519539,
+          "ece": 0.100843,
+          "n_samples": 298
+        },
+        "+0.00": {
+          "loss": 0.0,
+          "acc": 0.788591,
+          "auc": 0.824315,
+          "macro_f1": 0.519539,
+          "ece": 0.100883,
+          "n_samples": 298
+        },
+        "+0.10": {
+          "loss": 0.0,
+          "acc": 0.778523,
+          "auc": 0.827796,
+          "macro_f1": 0.47869,
+          "ece": 0.117358,
+          "n_samples": 298
+        },
+        "+0.20": {
+          "loss": 0.0,
+          "acc": 0.775168,
+          "auc": 0.824252,
+          "macro_f1": 0.464359,
+          "ece": 0.122433,
+          "n_samples": 298
+        }
+      }
+    },
+    "zero_shot_multires": {
+      "organmnist3d": {
+        "trained_28_eval_64": {
+          "loss": 0.0,
+          "acc": 0.470492,
+          "auc": 0.929417,
+          "macro_f1": 0.399672,
+          "ece": 0.094529,
+          "n_samples": 610
+        },
+        "trained_64_eval_28": {
+          "loss": 0.0,
+          "acc": 0.680328,
+          "auc": 0.965908,
+          "macro_f1": 0.672996,
+          "ece": 0.056222,
+          "n_samples": 610
+        }
+      },
+      "nodulemnist3d": {
+        "trained_28_eval_64": {
+          "loss": 0.0,
+          "acc": 0.809677,
+          "auc": 0.675622,
+          "macro_f1": 0.530773,
+          "ece": 0.1927,
+          "n_samples": 310
+        },
+        "trained_64_eval_28": {
+          "loss": 0.0,
+          "acc": 0.5,
+          "auc": 0.410442,
+          "macro_f1": 0.410133,
+          "ece": 0.108512,
+          "n_samples": 310
+        }
+      },
+      "fracturemnist3d": {
+        "trained_28_eval_64": {
+          "loss": 0.0,
+          "acc": 0.441667,
+          "auc": 0.563932,
+          "macro_f1": 0.365626,
+          "ece": 0.059857,
+          "n_samples": 240
+        },
+        "trained_64_eval_28": {
+          "loss": 0.0,
+          "acc": 0.204167,
+          "auc": 0.566612,
+          "macro_f1": 0.131422,
+          "ece": 0.316235,
+          "n_samples": 240
+        }
+      },
+      "adrenalmnist3d": {
+        "trained_28_eval_64": {
+          "loss": 0.0,
+          "acc": 0.66443,
+          "auc": 0.852984,
+          "macro_f1": 0.642377,
+          "ece": 0.144909,
+          "n_samples": 298
+        },
+        "trained_64_eval_28": {
+          "loss": 0.0,
+          "acc": 0.768456,
+          "auc": 0.650655,
+          "macro_f1": 0.434535,
+          "ece": 0.082503,
+          "n_samples": 298
+        }
+      },
+      "vesselmnist3d": {
+        "trained_28_eval_64": {
+          "loss": 0.0,
+          "acc": 0.887435,
+          "auc": 0.644303,
+          "macro_f1": 0.47018,
+          "ece": 0.293359,
+          "n_samples": 382
+        },
+        "trained_64_eval_28": {
+          "loss": 0.0,
+          "acc": 0.112565,
+          "auc": 0.478974,
+          "macro_f1": 0.101176,
+          "ece": 0.720523,
+          "n_samples": 382
+        }
+      },
+      "synapsemnist3d": {
+        "trained_28_eval_64": {
+          "loss": 0.0,
+          "acc": 0.730114,
+          "auc": 0.49615,
+          "macro_f1": 0.422003,
+          "ece": 0.171852,
+          "n_samples": 352
+        },
+        "trained_64_eval_28": {
+          "loss": 0.0,
+          "acc": 0.730114,
+          "auc": 0.579644,
+          "macro_f1": 0.422003,
+          "ece": 0.063183,
+          "n_samples": 352
+        }
+      }
+    }
+  }
+}

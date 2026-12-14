@@ -1,0 +1,28 @@
+{
+  "architecture": "Zenith-3D (SKTP-Zenith3D + MedFound-3D Multigrid)",
+  "author": "Luis Eduardo Agreda Gonzalez",
+  "affiliation": "1Quant Labs",
+  "orcid": "0009-0005-0761-9337",
+  "lean4_theorems_public": 187,
+  "lean4_theorems_total": 208,
+  "lean4_sorry": 0,
+  "medmnist3d_datasets": [
+    "organmnist3d",
+    "nodulemnist3d",
+    "fracturemnist3d",
+    "adrenalmnist3d",
+    "vesselmnist3d",
+    "synapsemnist3d"
+  ],
+  "headline_results": {
+    "medfound_zenith3d_frontier_64_mean_test_auc": 0.888,
+    "medfound_zenith3d_frontier_64_mean_test_acc": 0.8091,
+    "medfound_zenith3d_frontier_64_mean_ece": 0.0914,
+    "medfound_zenith3d_nano_64_mean_test_auc": 0.8841,
+    "medfound_zenith3d_nano_64_mean_test_acc": 0.801,
+    "medfound_shared_frontier_64_mean_test_auc": 0.8731,
+    "medfound_zenith3d_frontier_28_mean_test_auc": 0.8671,
+    "convnext3d_100k_medfound_64_mean_test_auc": 0.8171,
+    "official_resnet50_3d_46m_mean_test_auc": 0.8633
+  }
+}

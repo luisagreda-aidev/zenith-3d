@@ -1,0 +1,96 @@
+{
+  "audit_date": "2026-12-13",
+  "legacy_git_commit": "8417464",
+  "legacy_inventory": {
+    "total_files_excluding_git": 676,
+    "total_py_files": 61,
+    "unique_py_files_by_sha256": 42,
+    "py_files_with_syntax_error": 4,
+    "total_pth_files": 287,
+    "unique_pth_files_by_sha256": 167,
+    "corrupted_pth_files": 11,
+    "total_pth_size_mb": 233.73,
+    "windows_case_collisions": [
+      "INVESTIGACIÓN SKTP HOPE/python codes/SKTP_HOPE_Graph_Nano_Fracture.py vs sktp_hope_graph_nano_fracture.py",
+      "INVESTIGACIÓN SKTP HOPE/SKTP HOPE MED ADVANCED/SKTP-ZENITH/zenith_Adrenal_sota.pth vs zenith_adrenal_sota.pth"
+    ]
+  },
+  "live_val_vs_test_audit_organmnist3d": {
+    "dataset": "organmnist3d",
+    "val_samples": 161,
+    "test_samples": 610,
+    "checkpoints": [
+      {
+        "name": "SKTP-HOPE Nano V2 (Ep46 AUC)",
+        "reported_params": 16461,
+        "actual_trainable_params": 16203,
+        "val_acc": 73.91,
+        "val_auc": 0.9688,
+        "test_acc": 60.33,
+        "test_auc": 0.9159,
+        "acc_gap_val_to_test": -13.59
+      },
+      {
+        "name": "SKTP-HOPE Nano V2 (Ep26 ACC)",
+        "reported_params": 16461,
+        "actual_trainable_params": 16203,
+        "val_acc": 76.40,
+        "val_auc": 0.9665,
+        "test_acc": 58.52,
+        "test_auc": 0.9151,
+        "acc_gap_val_to_test": -17.87
+      },
+      {
+        "name": "SKTP-HOPE Micro V2 Organ (best AUC)",
+        "reported_params": 20000,
+        "actual_trainable_params": 86411,
+        "val_acc": 72.67,
+        "val_auc": 0.9699,
+        "test_acc": 57.38,
+        "test_auc": 0.9060,
+        "acc_gap_val_to_test": -15.29
+      },
+      {
+        "name": "SKTP-HOPE Graph Nano Organ (best AUC)",
+        "reported_params": 17602,
+        "actual_trainable_params": 34827,
+        "val_acc": 73.91,
+        "val_auc": 0.9763,
+        "test_acc": 57.70,
+        "test_auc": 0.9121,
+        "acc_gap_val_to_test": -16.21
+      },
+      {
+        "name": "HOPE v8 Green Nano V2 (Ep57 TOP_AUC)",
+        "reported_params": 270864,
+        "actual_trainable_params": 269483,
+        "val_acc": 86.96,
+        "val_auc": 0.9941,
+        "test_acc": 75.41,
+        "test_auc": 0.9620,
+        "acc_gap_val_to_test": -11.55
+      },
+      {
+        "name": "HOPE v8 Green Nano V2 (Ep38 TOP_ACC)",
+        "reported_params": 270864,
+        "actual_trainable_params": 269483,
+        "val_acc": 90.68,
+        "val_auc": 0.9923,
+        "test_acc": 76.07,
+        "test_auc": 0.9642,
+        "acc_gap_val_to_test": -14.62
+      }
+    ]
+  },
+  "lean4_verified_bugs_and_fixes": [
+    "v1_coord_norm_max_strictly_below_one / v2_coord_norm_reflection_symmetry",
+    "v1_uint8_sobel_underflow_wraps_to_255 / v1_uint8_sobel_sq_overflows_mod256 / v2_sobel_normal_x_strictly_bounded",
+    "v1_z_rotation_pi_flips_laterality / v2_small_angle_preserves_laterality",
+    "v1_chebT_three_explodes_outside_unit / v1_nodule_scale_1p2_exceeds_3 / v1_cad_x10_chebT_three_eq_3970 / v2_deep_chebyshev_bounded",
+    "v1_self_loop_always_minimal / v1_self_loop_dilutes_mean / tropical_gradient_scanner_offset_invariant",
+    "clifford_rotor_normSq_mul / clifford_rotor_preserves_normSq / clifford_rotor_preserves_distSq",
+    "looped3d_one_step_contraction / looped3d_k_step_contraction / looped3d_fixed_point_unique",
+    "v1_focal_constant_alpha_zero_rebalancing / v2_focal_class_alpha_amplifies_minority",
+    "v1_three_linear_layers_collapse_to_one / v1_paper_eq17_sum_is_32000_not_16461"
+  ]
+}

@@ -1,0 +1,75 @@
+# Python & packaging
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+env/
+
+# Testing & linters
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Model checkpoints, exports & large artifacts (never commit binaries to Git)
+*.pth
+*.pt
+*.ckpt
+*.onnx
+*.onnx.data
+*.onnx.gz
+*.safetensors
+paper/hf_release/pytorch/
+paper/hf_release/onnx/*.onnx
+paper/hf_release/onnx/*.gz
+paper/hf_release/figures/
+paper/hf_release/results/
+paper/hf_release/*.pdf
+artifacts/
+outputs/
+checkpoints/
+runs/
+logs/
+
+# Datasets (downloaded on demand)
+/data/
+.medmnist/
+modelnet*/
+scanobjectnn*/
+massive_mimo_csi/
+*.npz
+*.npy
+*.h5
+*.hdf5
+*.off
+*.zip
+*.tar
+*.tar.gz
+
+# Lean 4 build artifacts
+formal_lean/.lake/
+
+# LaTeX build artifacts
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.toc
+
+# OS & IDE
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.tmp
+*.temp

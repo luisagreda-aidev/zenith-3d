@@ -1,0 +1,6 @@
+name = "sktp_math"
+version = "2.0.0"
+defaultTargets = ["SKTPMath"]
+
+[[lean_lib]]
+name = "SKTPMath"

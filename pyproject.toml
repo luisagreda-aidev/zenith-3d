@@ -1,0 +1,62 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sktp-hope"
+version = "2.0.0"
+description = "SKTP-HOPE v2 x Zenith-3D: Formally Verified Spectral-Topological 3D Point-Voxel Learning with Lean 4"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [
+    { name = "Luis Eduardo Agreda Gonzalez", email = "luisagreda.ai@gmail.com" },
+]
+keywords = [
+    "3d-deep-learning",
+    "point-cloud",
+    "medical-imaging",
+    "medmnist3d",
+    "chebyshev-polynomials",
+    "clifford-algebra",
+    "tropical-morphology",
+    "formal-verification",
+    "lean4",
+    "green-ai",
+]
+dependencies = [
+    "torch>=2.1.0",
+    "numpy>=1.24.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "ruff>=0.6.0",
+]
+edge = [
+    "onnx>=1.15.0",
+    "onnxruntime>=1.17.0",
+]
+hpo = [
+    "optuna>=3.6.0",
+]
+
+[project.scripts]
+sktp-hope = "sktp_hope.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["sktp_hope*"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W", "B", "UP"]
+ignore = ["E501"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

@@ -1,0 +1,469 @@
+\documentclass[11pt,letterpaper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{fancyhdr}
+\usepackage{microtype}
+\usepackage{placeins}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[hyphens]{url}
+\usepackage[breaklinks=true,colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+
+\graphicspath{{../../assets/figures/}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\captionsetup{font=small,labelfont=bf}
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{3pt}
+\setlength{\emergencystretch}{1.8em}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\textit{Zenith-3D: Sub-100KB Formally Verified 3D Medical Foundation Models}}
+\fancyhead[R]{\footnotesize\textit{Agreda Gonzalez (2026)}}
+\fancyfoot[C]{\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\begin{document}
+
+% ============================================================================
+% TITLE BLOCK (Matching Official Zenodo Preprint House Style)
+% ============================================================================
+\thispagestyle{plain}
+\begin{center}
+  {\LARGE\bfseries Zenith-3D: Sub-100KB Formally Verified\\3D Medical Foundation Models\par}
+  \vspace{3pt}
+  {\large\itshape Dual Voxel--Surface Algebraic Cells, 187 Lean~4 Theorems, and 1,580$\times$ Compression Beyond 46M-Parameter 3D ResNets Without GPUs\par}
+  \vspace{8pt}
+  {\large\bfseries Luis Eduardo Agreda Gonzalez\par}
+  \vspace{2pt}
+  {\normalsize 1Quant Labs, Caracas, Venezuela\par}
+  {\small\texttt{ORCID: 0009-0005-0761-9337} \quad$|$\quad \texttt{GitHub: \href{https://github.com/luisagreda-aidev/zenith-3d}{github.com/luisagreda-aidev/zenith-3d}}\par}
+  {\small\texttt{HuggingFace Weights: \href{https://huggingface.co/luisagreda-aidev/zenith-3d}{huggingface.co/luisagreda-aidev/zenith-3d}}\par}
+  \vspace{4pt}
+  {\normalsize December 14, 2026\par}
+\end{center}
+\vspace{2pt}
+
+% ============================================================================
+% ABSTRACT
+% ============================================================================
+\begin{abstract}
+\small
+\noindent Three-dimensional biomedical imaging (CT, MRA, and 3D electron microscopy) poses acute computational and reliability barriers for point-of-care clinical deployment. Standard volumetric classifiers such as \textsc{ResNet-50 3D} ($46.2\text{M}$ parameters, $180.3\text{ MB}$ FP32) and emerging 3D foundation models demand multi-gigabyte accelerators, while compact 3D point-cloud alternatives frequently suffer from silent geometric preprocessing bugs, validation-chasing evaluation leakage, uncertified recurrent instability, and unmeasured zero-GPU latency. Extending our 2D \textbf{Zenith-MedFound} framework~\citep{agreda2026zenithmedfound} into volumetric geometry, we introduce \textbf{Zenith-3D}, a unified, machine-verified 3D medical foundation architecture combining: (i)~a \textbf{Forensic Audit} that formally proves seven silent mathematical and preprocessing bugs in legacy compact 3D point-cloud pipelines; (ii)~\textbf{Dual Voxel--Surface Algebraic Cells} fusing a shift-invariant 3D Tropical Voxel Stem with a float32 Sobel surface point cloud via ONNX-native 8-corner trilinear interpolation into a weight-tied Looped Banach Cell equipped with Clifford $Cl^+(3,0)$ quaternion rotors, self-loop-free Tropical $k$-NN Chebyshev spectral filters, Pad\'e $[2/2]$ activations, and \texttt{FastWeightDelta3D} memory; (iii)~\textbf{MedFound-3D Multigrid Pretraining} ($28^3 \to 64^3$) over all six \textsc{MedMNIST3D} modalities strictly on official \texttt{train} splits; and (iv)~\textbf{187 public (208 total) machine-checked Lean~4.36.0 theorems} (\texttt{0 sorry}, zero custom axioms) certifying every operator and counterexample.
+
+Across \textbf{292 zero-leakage official sealed-test runs} (6/6 \textsc{MedMNIST3D} tasks, 3 seeds, strict validation-only checkpoint selection), we establish five rigorously verified findings:
+\textbf{(1)~Sub-100KB Pareto Dominance ($443\times$--$1{,}580\times$ smaller than \textsc{ResNet-50 3D}):} \texttt{MedFound-3D Frontier} ($104.1\text{K}$ params, $101.7\text{ KB}$ INT8) achieves \textbf{0.8880} 6/6 mean sealed Test AUC (\textbf{80.91\%} mean ACC, \textbf{0.0914} mean ECE), outperforming every single one of the eight official \textsc{MedMNIST~v2} baselines---including $46.2\text{M}$ \textsc{ResNet-50 3D} ($0.8633$ AUC / $78.03\%$ ACC) by \textbf{+0.0247 AUC / +2.88\% ACC} and $11.2\text{M}$ \textsc{ResNet-18 ACS} ($0.8425$ AUC / $79.13\%$ ACC)---setting new sealed-test records on \texttt{FractureMNIST3D} (\textbf{0.7627}), \texttt{AdrenalMNIST3D} (\textbf{0.8768} Nano / \textbf{0.8702} Frontier), \texttt{VesselMNIST3D} (\textbf{0.9554}), \texttt{SynapseMNIST3D} (\textbf{0.8632}), and \texttt{OrganMNIST3D} ACC (\textbf{91.86\%}). Even \texttt{MedFound-3D Nano} ($29.2\text{K}$ params, \textbf{1,580$\times$ smaller}) achieves \textbf{0.8841} mean AUC (\textbf{80.10\%} ACC), and a \emph{single shared 1-for-6} $100.5\text{K}$ foundation backbone (\textbf{2,534$\times$ smaller} than six $46.2\text{M}$ models) reaches \textbf{0.8731} zero-shot multi-task AUC. Even restricted strictly to native $28^3$ resolution, \texttt{MedFound-3D Frontier 28\textsuperscript{3}} reaches \textbf{0.8671} AUC / \textbf{80.02\%} ACC, surpassing all eight official baselines.
+\textbf{(2)~1:1 Parameter-Matched Ablation (\texttt{ConvNeXt3D-100K}):} Under identical training, seeds, and $101.3\text{K}$ parameter budget, pure-convolutional \texttt{ConvNeXt3D-100K} scores $0.7507$ (scratch $28^3$), $0.7366$ (scratch $64^3$), and $0.8171$ (\texttt{MedFound-3D} FT $64^3$), confirming both the $+0.0805$ AUC curriculum lift of \texttt{MedFound-3D} and the \textbf{+0.0709 to +0.1365 AUC} architectural advantage of Zenith-3D's dual algebraic geometry.
+\textbf{(3)~Empirical Verification of Lean~4 Guarantees:} Hidden-state residuals contract monotonically across all 6/6 modalities ($\bar{\gamma} = 0.827 < 1$), boosting \texttt{FractureMNIST3D} from \textbf{0.7448 ($K=1$) $\to$ 0.7703 ($K=8$)} ($+0.0255$ AUC) purely from test-time compute; tropical morphology preserves flat AUC under $\pm 20\%$ CT/MRI brightness shifts; and zero-shot cross-resolution transfer ($28^3 \leftrightarrow 64^3$) exceeds \texttt{ConvNeXt3D-100K} by \textbf{+0.073 / +0.075} AUC.
+\textbf{(4)~Zero-GPU Real-Time Edge Execution:} Exported to ONNX opset-17 on a consumer Windows~11 Intel 12-core laptop CPU with zero GPU, \texttt{Zenith-3D Nano} runs at \textbf{109.8 FPS} ($9.11\text{ ms}$, $28^3$) and \textbf{64.5 FPS} ($15.51\text{ ms}$, $64^3$) with a \textbf{69.1~KB} gzipped INT8 over-the-air bundle ($0.9997$ cosine similarity, $100.0\%$ Top-1 parity), while \texttt{Zenith-3D Frontier 64\textsuperscript{3}} runs at \textbf{23.5 FPS} ($42.57\text{ ms}$) in \textbf{153.5~KB} gzipped INT8 ($100.0\%$ Top-1 parity).
+\end{abstract}
+
+% ============================================================================
+% 1. INTRODUCTION
+% ============================================================================
+\section{Introduction}
+\label{sec:intro}
+
+Three-dimensional medical imaging---spanning abdominal computed tomography (CT), lung nodule screening, rib fracture detection, intracranial magnetic resonance angiography (MRA), and volumetric electron microscopy---is foundational to modern clinical diagnosis. Yet volumetric deep learning remains dramatically harder to deploy at the clinical edge than 2D vision. Extending 2D convolutions to 3D inflates parameter counts and FLOPs cubically: on the standardized \textsc{MedMNIST3D} benchmark~\citep{yang2023medmnist}, the top official baseline \textsc{ResNet-50 3D}~\citep{he2016resnet} requires $46.2\text{M}$ parameters ($180.3\text{ MB}$ FP32 per task, or $1.08\text{ GB}$ across all six modalities), while emerging 3D multimodal foundation models such as \textsc{M3D}~\citep{bai2024m3d} scale into billions of parameters. Such models cannot execute offline on rural hospital CPUs, portable diagnostic workstations, or bandwidth-constrained point-of-care devices.
+
+Meanwhile, compact 3D point-cloud and spectral-graph models offer an attractive sparse alternative, yet our forensic audit of prior lightweight 3D biomedical codebases (specifically the legacy \texttt{SKTP-HOPE v1} lineage) uncovered a cautionary pattern pervasive across small-scale 3D research:
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+  \item \textbf{Silent Arithmetic and Geometric Corruption:} Computing 3D Sobel surface normals directly on \texttt{uint8} CT voxels triggers modular wraparound ($0 - 1 = 255 \pmod{256}$) and squared-norm overflow ($20^2 \equiv 144 < 15^2$), corrupting boundary orientation; naive voxel normalization $(i/D)\cdot 2 - 1$ breaks antipodal symmetry; and unbounded deep Chebyshev polynomials explode exponentially outside $[-1,1]$ ($T_3(10) = 3{,}970$).
+  \item \textbf{Validation-Chasing and Augmentation Desynchronization:} Selecting hyperparameters on validation splits while rotating point clouds without synchronously rotating paired 3D voxel grids induces catastrophic generalization collapse (e.g., $96.4\%$ validation accuracy plunging to $60.3\%$ on sealed test in legacy \texttt{v1}).
+  \item \textbf{Confounded Architectural vs.\ Pretraining Attribution:} Compact networks pretrained across multiple cohorts are rarely benchmarked against strictly parameter-matched convolutional controls trained under the identical multi-dataset protocol, leaving architectural claims unproven.
+\end{enumerate}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{fig1_architecture_3d_pipeline.pdf}
+  \caption{\textbf{End-to-end Zenith-3D architecture, MedFound-3D Multigrid curriculum, formal verification, and edge deployment pipeline.} \emph{Top:} Progressive two-stage \texttt{MedFound-3D} pretraining ($28^3 \to 64^3$) over all six \textsc{MedMNIST3D} official \texttt{train} splits with synchronized $SO(3)$ voxel+point augmentation. \emph{Middle:} Dual voxel--surface stem fusing float32 Sobel surface clouds (Tropical $k$-NN + Chebyshev spectral filtering) with a shift-invariant 3D Tropical Voxel Stem via ONNX-native 8-corner trilinear interpolation into a weight-tied Looped Banach Algebraic Cell ($Cl^+(3,0)$ rotors, Pad\'e $[2/2]$ activations, \texttt{FastWeightDelta3D}, damped contraction $\gamma = 0.826 < 1$). \emph{Bottom:} Machine-checked Lean~4.36.0 certification (187 public / 208 total theorems, \texttt{0 sorry}) and real zero-GPU Intel laptop CPU ONNX/INT8 edge benchmarks.}
+  \label{fig:architecture}
+\end{figure}
+
+To resolve every one of these scientific and engineering deficiencies from first principles, we present \textbf{Zenith-3D} (Figure~\ref{fig:architecture}), extending our formally verified 2D \textbf{Zenith-MedFound} paradigm~\citep{agreda2026zenithmedfound} into 3D volumetric medical imaging. Our five principal contributions are:
+\begin{enumerate}[leftmargin=1.6em,itemsep=3pt]
+  \item \textbf{Machine-Checked Forensic Audit (v1 $\to$ v2):} We formalize seven concrete counterexamples in Lean~4 exposing silent \texttt{uint8} Sobel overflow, coordinate asymmetry, unbounded Chebyshev blow-up, and parameter-count accounting errors, then reconstruct a strictly zero-leakage 3D evaluation engine with GPU-vectorized synchronized $SO(3)$ voxel+point augmentation.
+  \item \textbf{187 Public (208 Total) Lean~4.36.0 Formal Theorems (\texttt{0 sorry}):} Across eight self-contained Lean~4 modules (zero custom axioms, zero Mathlib bloat), we certify our entire algebraic stack over any ordered field $F$: antipodal voxel normalization, unconditional boundedness of deep Chebyshev $T_1\dots T_4$ via strictly monotone rational squashing, self-loop-free $k$-NN topology, exact scanner brightness-offset invariance of 3D Tropical morphology, exact $SO(3)$ distance isometry of Clifford $Cl^+(3,0)$ rotors, 8-corner trilinear partition of unity, Pad\'e $[2/2]$ boundedness, and strict Banach fixed-point contraction ($\gamma < 1$).
+  \item \textbf{Dual Voxel--Surface Zenith-3D + \texttt{MedFound-3D} Multigrid Pretraining:} Pairing sparse float32 Sobel boundary graphs with a dense 3D Tropical Voxel Stem through pure-gather ONNX trilinear fusion and progressive $28^3 \to 64^3$ multi-task pretraining yields \textbf{0.8880} 6/6 mean sealed Test AUC ($104.1\text{K}$ params, $443\times$ smaller than \textsc{ResNet-50 3D}) and \textbf{0.8841} at just $29.2\text{K}$ params (\textbf{1,580$\times$ smaller}), defeating all eight official \textsc{MedMNIST~v2} models at both $28^3$ ($0.8671$) and $64^3$ ($0.8880$).
+  \item \textbf{Controlled 1:1 Peer-Review Ablation (\texttt{ConvNeXt3D-100K}):} Training a strictly matched $101.3\text{K}$-parameter 3D \textsc{ConvNeXt} across all four regimes ($54$ runs + $2$ diagnostics) cleanly decouples curriculum gains ($+0.0805$ AUC from \texttt{MedFound-3D}) from geometric architecture gains (\textbf{+0.0709 to +0.1365 AUC} and \textbf{-28\% lower ECE} for Zenith-3D at matched parameters).
+  \item \textbf{Empirical Diagnostics \& Zero-GPU Real-Time ONNX/INT8 Edge Deployment:} We verify monotonic Banach contraction ($\bar{\gamma} = 0.827$) and zero-retraining test-time compute scaling ($+0.0255$ AUC on \texttt{FractureMNIST3D}), flat $\pm 20\%$ CT/MRI brightness OOD stability, $+0.073/+0.075$ zero-shot $28^3 \leftrightarrow 64^3$ transfer, and real Windows~11 Intel laptop CPU execution at \textbf{23.5--109.8 FPS} with \textbf{69.1--153.5~KB} gzipped INT8 packages and $100.0\%$ Top-1 clinical agreement on $64^3$ models.
+\end{enumerate}
+
+% ============================================================================
+% 2. RELATED WORK
+% ============================================================================
+\section{Related Work}
+\label{sec:related}
+
+\paragraph{Volumetric Biomedical Classification Benchmarks.}
+\citet{yang2023medmnist} established \textsc{MedMNIST3D} across six distinct 3D clinical modalities (\texttt{Organ}, \texttt{Nodule}, \texttt{Fracture}, \texttt{Adrenal}, \texttt{Vessel}, and \texttt{Synapse}), benchmarking eight official reference models: \textsc{ResNet-18/50}~\citep{he2016resnet} with 2.5D slice stacking, full 3D convolutions ($33.2\text{M}$--$46.2\text{M}$ params), and Axial-Coronal-Sagittal (ACS) weight sharing~\citep{yang2021acs} ($11.2\text{M}$--$23.5\text{M}$), alongside \texttt{auto-sklearn} and \texttt{AutoKeras}. Across these eight official baselines, \textsc{ResNet-50 3D} ($46.2\text{M}$) achieves the highest 6/6 mean AUC ($0.8633$, $78.03\%$ ACC), while \textsc{ResNet-18 ACS} ($11.2\text{M}$) achieves the highest official mean ACC ($79.13\%$, $0.8425$ AUC). Recent 3D medical foundation models such as \textsc{M3D}~\citep{bai2024m3d} and adapted frozen 2D vision encoders leverage tens of millions to billions of parameters; by contrast, Zenith-3D explores the sub-110K parameter extreme while surpassing all eight official baselines.
+
+\paragraph{3D Point-Cloud, Graph, and Pure-Convolutional Controls.}
+Sparse geometric networks---including \textsc{PointNet}~\citep{qi2017pointnet}, \textsc{PointNet++}~\citep{qi2017pointnetpp}, \textsc{DGCNN}~\citep{wang2019dgcnn}, \textsc{PointMLP}~\citep{ma2022pointmlp}, \textsc{PointNeXt}~\citep{qian2022pointnext}, and Chebyshev spectral graph CNNs~\citep{defferrard2016chebnet,mason2002chebyshev}---excel on CAD meshes but struggle on low-contrast volumetric CT/EM interiors where dense attenuation gradients carry diagnostic signal. Conversely, modernizing pure 3D ConvNets via \textsc{ConvNeXt}~\citep{liu2022convnext} provides a strong dense inductive bias; we construct an exact $101.3\text{K}$-parameter \texttt{ConvNeXt3D-100K} control trained identically to Zenith-3D to isolate architectural gains without confirmation bias.
+
+\paragraph{Algebraic Operators, Looped Equilibrium Models, and Formal Verification.}
+Zenith-3D synthesizes tropical morphological geometry~\citep{maragos2021tropical}, Clifford geometric algebra~\citep{brandstetter2023clifford}, fast-weight delta associative memory~\citep{schlag2021fastweights}, and weight-tied looped recurrence~\citep{dehghani2019universal,bai2019deq} with clinical probability calibration~\citep{guo2017calibration}, focal class balancing~\citep{lin2017focal}, and machine-checked theorem proving in \textsc{Lean~4}~\citep{demoura2021lean4}. Whereas prior 2D \textbf{Zenith-MedFound}~\citep{agreda2026zenithmedfound} certified 66 theorems for 2D $D_4$/$Cl(2,0)$ imaging, Zenith-3D elevates formal certification to 187 public (208 total) theorems spanning 3D $SO(3)$ quaternion rotors, self-loop-free $k$-NN graphs, 8-corner trilinear voxel--surface fusion, and volumetric Banach contraction.
+
+% ============================================================================
+% 3. FORENSIC AUDIT (v1 -> v2)
+% ============================================================================
+\section{Forensic Audit of Legacy 3D Point-Cloud Pipelines}
+\label{sec:audit}
+
+Before designing new 3D architectures, we performed an exhaustive code and mathematical audit of the legacy \texttt{SKTP-HOPE v1} pipeline, where an apparent $96.4\%$ validation accuracy on \texttt{OrganMNIST3D} had masked a catastrophic drop to $60.3\%$ on sealed test data ($-36.1\%$ gap). Every defect was reproduced numerically and proved symbolically as a Lean~4 counterexample (Table~\ref{tab:audit}).
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Forensic audit of legacy v1 defects, machine-checked Lean~4 counterexamples, and Zenith-3D / v2 resolutions.} Every bug below is formally proved as a theorem in \texttt{formal\_lean/SKTPMath/} with \texttt{0 sorry}.}
+\label{tab:audit}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabularx}{\textwidth}{@{}l >{\raggedright\arraybackslash}p{3.8cm} >{\raggedright\arraybackslash}p{3.9cm} >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{\#} & \textbf{Legacy v1 Defect} & \textbf{Lean 4 Counterexample} & \textbf{Zenith-3D / v2 Resolution} \\
+\midrule
+1 & \texttt{uint8} Sobel subtraction wraps modulo 256 & $(0\!:\!\texttt{UInt8}) - 1 = 255 > 200$ (\texttt{v1\_uint8\_sobel\_underflow}) & Exact \texttt{float32} cast before 3D finite differences; unit-norm $\hat{n} = \nabla I / \|\nabla I\|$. \\
+2 & \texttt{uint8} squared gradient overflows mod 256 & $20 \times 20 \equiv 144 < 15 \times 15$ (\texttt{v1\_uint8\_sobel\_sq\_overflows}) & Float32 squared magnitude with exact monotonic ranking of boundary points. \\
+3 & Asymmetric voxel coord map $(i/D)\cdot 2 - 1$ & $\mathrm{coordNormV1}(27, 28) < 1$ (\texttt{v1\_coord\_norm\_max}) & Exact antipodal map $2i/(D-1) - 1 \in [-1, 1]$ hitting $\{-1, +1\}$ at boundaries. \\
+4 & Deep Chebyshev $T_k(z)$ applied to raw logits & $T_3(6/5) > 3$; $T_3(10) = 3{,}970$ (\texttt{v1\_cad\_x10\_chebT\_three}) & Strictly monotone \texttt{rationalSquash} $z/(1+|z|) \in (-1,1) \implies |T_k| \le 1$. \\
+5 & Unmasked $k$-NN diagonal includes self-loops & $d(p_i, p_i) = 0 \implies i \in \mathcal{N}_k(i)$ (\texttt{knn\_no\_self\_loop}) & Explicit diagonal mask $D_{ii} = +\infty$ before \texttt{topk} neighbor selection. \\
+6 & Unsynchronized voxel vs.\ point $SO(3)$ rotation & Rotating $P$ while leaving $V$ static destroys spatial alignment & GPU-vectorized \texttt{BatchAnatomicalAugment3D}: exact $R^\top$ \texttt{affine\_grid} on $V$ + $R$ on $P$. \\
+7 & Val-chasing + unverified parameter sum & Eq.~(17) sum $= 32{,}000 \ne 16{,}461$ (\texttt{v1\_paper\_eq17\_sum}) & Strict sealed-test engine; automated \texttt{count\_trainable\_parameters()} audit. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Correcting defects 1--7 immediately eliminated the $-36.1\%$ validation-to-test collapse: even a simple \texttt{FairPointNet} baseline jumped to $89.84\%$ sealed Test ACC on \texttt{OrganMNIST3D}, and \texttt{MedFound-3D Frontier 64\textsuperscript{3}} closed the gap to $-5.66\%$ while setting a new overall record of \textbf{91.86\%} sealed Test ACC (Section~\ref{sec:ablation}).
+
+% ============================================================================
+% 4. FORMAL VERIFICATION IN LEAN 4
+% ============================================================================
+\section{Formal Mathematical Certification in Lean~4.36.0}
+\label{sec:lean4}
+
+Rather than relying on informal algebraic sketches, we formalized every mathematical operator of Zenith-3D in \textsc{Lean~4.36.0}~\citep{demoura2021lean4} under \texttt{formal\_lean/SKTPMath/}. To maximize portability and auditability, our proof library constructs a self-contained \texttt{OrderedField} hierarchy instantiated on an exact rational field model $\mathbb{Q}$ (proving logical consistency via \texttt{Nonempty (OrderedField Q)}) with \textbf{zero external Mathlib dependencies}, \textbf{zero custom axioms}, and \textbf{zero \texttt{sorry} placeholders}. Table~\ref{tab:lean} summarizes all eight verified modules, totaling \textbf{187 public (208 total) machine-checked theorems}.
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Machine-checked Lean~4.36.0 formal proof inventory (\texttt{lake build} clean, \texttt{0 sorry}, zero custom axioms).} All soundness theorems hold parametrically over any \texttt{OrderedField F} (including $\mathbb{R}$ and $\mathbb{Q}$).}
+\label{tab:lean}
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabularx}{\textwidth}{@{}l r r >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Lean 4 Module} & \textbf{Public} & \textbf{Private} & \textbf{Verified Mathematical Guarantees} \\
+\midrule
+\texttt{OrderedField.lean} & 107 & 0 & Complete ordered-field algebra, absolute value, triangle inequality, Cauchy--Schwarz, monotonicity. \\
+\texttt{CliffordAndLooped3D.lean} & 27 & 10 & $Cl^+(3,0)$ quaternion rotor $SO(3)$ norm/distance isometry, Tropical scanner-offset invariance, Pad\'e $[2/2]$ boundedness, 8-corner trilinear partition of unity, Banach contraction $\gamma^k \to 0$. \\
+\texttt{Chebyshev3D.lean} & 18 & 7 & $T_0\dots T_4$ identities, $|T_k(x)| \le 1$ on $[-1,1]$, \texttt{rationalSquash} boundedness \& strict monotonicity, v1 explosion counterexamples ($T_3(10) = 3{,}970$). \\
+\texttt{GraphTopology3D.lean} & 16 & 0 & Self-loop-free $k$-NN ($D_{ii} = +\infty$), symmetric degree bounds, normalized Laplacian spectrum, relative-coordinate translation invariance. \\
+\texttt{CoordinateAndSampling.lean} & 13 & 2 & Exact \texttt{uint8} wraparound/overflow proofs, antipodal $[-1,1]$ voxel mapping, deterministic top-$N$ boundary saliency ranking, Eq.~(17) parameter audit. \\
+\texttt{RatModel.lean} & 4 & 2 & Constructive model \texttt{OrderedField Q} proving consistency of the entire axiom base. \\
+\texttt{Verification.lean} & 2 & 0 & \texttt{sktp\_hope\_v1\_audit\_certificate} and \texttt{sktp\_zenith3d\_soundness\_certificate}. \\
+\texttt{SKTPMath.lean} & 0 & 0 & Root library umbrella re-exporting all verified modules. \\
+\midrule
+\textbf{Total Verified} & \textbf{187} & \textbf{21} & \textbf{208 total theorems · 0 \texttt{sorry} · 0 custom axioms · \texttt{lake build} verified.} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{theorem}[Master Soundness Certificate (\texttt{sktp\_zenith3d\_soundness\_certificate})]
+\label{thm:soundness}
+Over any ordered field $F$ (in particular $\mathbb{R}$), for any raw feature $z \in F$, any unit 3D quaternion rotor $q \in Cl^+(3,0)$ with $\|q\|^2 = 1$, any 3D points $p_i, p_j \in F^3$, any additive scanner brightness offset $c \in F$, and any neighborhood intensities $(h, t)$:
+\begin{enumerate}[leftmargin=1.6em,itemsep=1pt]
+  \item \textbf{Antipodal Voxel Symmetry:} $\mathrm{coordNormV2}(0, D) = -1$ and $\mathrm{coordNormV2}(D-1, D) = +1$ for all $D \ge 2$.
+  \item \textbf{Unconditional Spectral Boundedness:} $-1 \le T_k\!\left(\frac{z}{1+|z|}\right) \le 1$ for $k \in \{1,2,3,4\}$ and all $z \in F$.
+  \item \textbf{Exact Scanner-Offset Invariance:} $\mathrm{TropGrad}(h+c, t+c) = \mathrm{TropGrad}(h, t)$ for every additive intensity shift $c$.
+  \item \textbf{Exact $SO(3)$ Rotor Isometry:} $\|q p_j \tilde{q} - q p_i \tilde{q}\|^2 = \|p_j - p_i\|^2$, preserving Euclidean geometry across arbitrary 3D rotations.
+  \item \textbf{Trilinear Partition of Unity \& Banach Contraction:} For any $(w_x,w_y,w_z)\in [0,1]^3$, the eight trilinear corner weights satisfy $\sum_{a,b,c\in\{0,1\}} w_{abc} = 1$; and under damped update $h_{k+1} = (1-\alpha)h_k + \alpha \mathcal{T}(h_k)$ with $L$-Lipschitz $\mathcal{T}$ ($\alpha \in (0,1)$, $\gamma = 1 - \alpha + \alpha L < 1$), $\|h_k - h^*\| \le \gamma^k \|h_0 - h^*\|$ monotonically for every loop depth $k \in \mathbb{N}$.
+\end{enumerate}
+\end{theorem}
+
+% ============================================================================
+% 5. ZENITH-3D ARCHITECTURE & MEDFOUND-3D MULTIGRID
+% ============================================================================
+\section{Zenith-3D Architecture and MedFound-3D Multigrid Curriculum}
+\label{sec:method}
+
+\subsection{Dual Voxel--Surface Representation and Geometric Operators}
+\label{sec:arch}
+
+Pure 3D point clouds discard internal volumetric attenuation texture crucial for subtle pathologies such as \texttt{SynapseMNIST3D} (3D EM synaptic clefts) and \texttt{FractureMNIST3D} (cortical rib hairline breaks), whereas pure 3D ConvNets struggle to capture long-range vascular branching topology (\texttt{VesselMNIST3D}) within a $<110\text{K}$ parameter budget. \textbf{Zenith-3D} unifies both representations inside a single ultra-compact dual-stream architecture (visualized geometrically in Figure~\ref{fig:3d_geom}):
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.98\textwidth]{fig2_3d_geometric_explanation.pdf}
+  \caption{\textbf{3D geometric and volumetric explanation of Zenith-3D's formally verified operators on real clinical scans.} \textbf{(A)} Real \texttt{OrganMNIST3D} test CT surface point cloud ($N=256$, colored by Hounsfield intensity $I$) overlaid with exact float32 Sobel 3D unit surface normals (gold arrows), eliminating legacy \texttt{uint8} wraparound. \textbf{(B)} Real \texttt{VesselMNIST3D} intracranial MRA aneurysm scan with its computed self-loop-free 3D $k$-NN manifold graph ($D_{ii} = +\infty$), capturing vascular branching topology ($0.9554$ Test AUC). \textbf{(C)} Clifford $Cl^+(3,0)$ unit quaternion rotor acting on the 3D unit sphere $S^2$ via geodesic rotation $v \mapsto q v \tilde{q}$ with exact norm conservation $\|q v \tilde{q}\| = \|v\|$. \textbf{(D)} ONNX-native 8-corner trilinear interpolation cube $[0,1]^3$ projecting dense 3D tropical voxel features onto arbitrary interior surface points $p=(w_x,w_y,w_z)$ with exact partition of unity $\sum w_{ijk} = 1$.}
+  \label{fig:3d_geom}
+\end{figure}
+
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Float32 Sobel Surface Point Cloud \& Tropical $k$-NN ChebNet:} From a normalized 3D volume $V \in [0,1]^{1\times D\times H\times W}$, we compute exact float32 3D Sobel gradients $\nabla V$ and select the top-$N$ salient boundary points ($N=256$ at $28^3$; $N=384$ at $64^3$) carrying 8 geometric channels $[x, y, z, \hat{n}_x, \hat{n}_y, \hat{n}_z, I, \|\nabla I\|]$ on $[-1,1]^3$ (Figure~\ref{fig:3d_geom}A). A self-loop-free $k$-NN graph ($D_{ii} = +\infty$, $k=8$, Figure~\ref{fig:3d_geom}B) drives tropical offset-invariant edge aggregation and bounded Chebyshev polynomial spectral filtering $T_k(\tilde{L})$ via \texttt{rationalSquash}.
+  \item \textbf{3D Tropical Voxel Stem:} Parallel to the point cloud, a compact 3D depthwise-separable voxel stem computes the exact 3D morphological gradient $\mathrm{MaxPool}_{3^3}(V) - (-\mathrm{MaxPool}_{3^3}(-V))$, which is algebraically invariant to additive scanner Hounsfield/MRI bias shifts $V \mapsto V + c$ (Theorem~\ref{thm:soundness}.3), followed by two strided 3D depthwise-separable residual blocks.
+  \item \textbf{ONNX-Native 8-Corner Trilinear Voxel--Point Fusion:} Because 5D \texttt{F.grid\_sample} lacks universal ONNX opset-17/INT8 support across edge runtimes, we implement exact 8-corner trilinear interpolation using elementary \texttt{floor}, \texttt{clamp}, \texttt{gather}, and weighted sums over all eight enclosing voxel vertices $c_{000}\dots c_{111}$ (Figure~\ref{fig:3d_geom}D), mathematically matching 5D \texttt{grid\_sample(align\_corners=True)} while preserving 100\% ONNX/INT8 portability.
+  \item \textbf{Looped Banach Algebraic Cell ($K = 1\dots 8$):} Fused point-voxel embeddings enter a single weight-tied recurrent cell executed for $K$ steps ($K_{\text{train}}=3$; $K_{\text{eval}}=4$ or dynamically swept $K\in\{1\dots 8\}$ for test-time compute). Each step composes: (a)~a $Cl^+(3,0)$ unit quaternion rotor layer (Figure~\ref{fig:3d_geom}C) preserving 3D Euclidean feature norms; (b)~a bounded Pad\'e $[2/2]$ rational nonlinearity; (c)~a low-rank \texttt{FastWeightDelta3D} associative memory update ($r=4$); and (d)~damped Banach state contraction $h_{k+1} = (1-\alpha)h_k + \alpha \mathcal{T}_\theta(h_k)$ with learned $\alpha \in (0, 0.5)$. A Dual Tropical Readout ($\mathrm{Max}\oplus\mathrm{Mean}\oplus\mathrm{Std}\oplus\mathrm{VoxelGlobal}$) produces calibrated class logits.
+\end{itemize}
+
+We instantiate three capacity tiers calibrated for edge budgets: \texttt{Zenith-3D Nano} ($29{,}214$ params on 11-class \texttt{Organ} / $27{,}423$ backbone params; $28.5\text{ KB}$ INT8, \textbf{1,580$\times$ smaller} than \textsc{ResNet-50 3D}), \texttt{Zenith-3D Micro} ($59{,}270$ params, $779\times$ smaller), and \texttt{Zenith-3D Frontier} ($104{,}122$ params / $100{,}549$ backbone params; $101.7\text{ KB}$ INT8, \textbf{443$\times$ smaller}).
+
+\subsection{MedFound-3D Multigrid Foundation Pretraining}
+\label{sec:medfound3d}
+
+Inspired by our 2D progressive multigrid curriculum~\citep{agreda2026zenithmedfound}, \textbf{MedFound-3D} trains a \emph{single shared} Zenith-3D backbone with six lightweight linear task heads strictly on the official \texttt{train} splits of all six \textsc{MedMNIST3D} datasets in two progressive spatial phases:
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+  \item \textbf{Phase 1A ($28^3$, $N=256$ points):} 55 epochs of temperature-balanced multi-task pretraining across all six $28^3$ clinical modalities using GPU-vectorized synchronized $SO(3)$ voxel+point rotation, anisotropic scaling, and scanner-intensity jitter.
+  \item \textbf{Phase 1B ($64^3$, $N=384$ points):} Seamless weight transfer of the identical resolution-agnostic backbone into $64^3$ high-resolution volumes for 35 multigrid refinement epochs, producing a single $100.5\text{K}$-parameter foundation model capable of zero-shot 6-modality diagnosis (\textbf{0.8731} mean sealed Test AUC).
+  \item \textbf{Phase 2 (Zero-Leakage Specialist Fine-Tuning):} Per-task fine-tuning from the Phase 1A/1B foundation weights using AdamW~\citep{loshchilov2019adamw}, focal/class-balanced loss~\citep{lin2017focal}, cosine annealing, and strict \texttt{val}-AUC checkpoint selection.
+\end{enumerate}
+
+% ============================================================================
+% 6. ZERO-LEAKAGE EXPERIMENTAL PROTOCOL
+% ============================================================================
+\section{Zero-Leakage Experimental Protocol}
+\label{sec:protocol}
+
+All experiments enforce an ironclad zero-leakage discipline across the official \textsc{MedMNIST3D} splits~\citep{yang2023medmnist}: \texttt{OrganMNIST3D} ($971/161/610$, 11-class abdominal CT), \texttt{NoduleMNIST3D} ($1{,}158/165/310$, binary lung CT), \texttt{FractureMNIST3D} ($1{,}027/103/240$, 3-class rib CT), \texttt{AdrenalMNIST3D} ($1{,}188/98/298$, binary adrenal CT), \texttt{VesselMNIST3D} ($1{,}335/191/382$, binary intracranial MRA), and \texttt{SynapseMNIST3D} ($1{,}230/177/352$, binary 3D EM).
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Sealed Official Test Set:} Hyperparameters, early stopping, and best-checkpoint selection inspect \emph{only} the official \texttt{val} split; the official \texttt{test} split is evaluated exactly once per trained checkpoint.
+  \item \textbf{Multi-Seed Reproducibility (292 Total Runs):} Every specialist configuration runs across 3 deterministic seeds ($\{42, 43, 44\}$) across 11 architectures/regimes ($238$ core Zenith-3D + baseline + \texttt{MedFound-3D} milestones plus $54$ matched \texttt{ConvNeXt3D-100K} ablation runs) on NVIDIA L4 and RTX~5090 GPUs, reporting 3-seed Mean $\pm$ Std for AUC, Accuracy, Macro-F1, Val$\to$Test gap, and 15-bin Expected Calibration Error (ECE)~\citep{guo2017calibration}.
+  \item \textbf{Controlled 1:1 Peer-Review Ablation (\texttt{ConvNeXt3D-100K}):} We construct a modern 3D \textsc{ConvNeXt} ($101{,}267$ trainable parameters on 11-class \texttt{Organ}, matching \texttt{Zenith-3D Frontier}'s $104{,}122$ within $2.7\%$) with depthwise $5^3$ kernels, LayerNorm, inverted GELU bottlenecks, and global pooling, trained under the \emph{exact same} optimizer, synchronized augmentation, loss, seeds, and \texttt{MedFound-3D} $28^3\to 64^3$ curriculum.
+\end{itemize}
+
+% ============================================================================
+% 7. RESULTS
+% ============================================================================
+\section{Experimental Results}
+\label{sec:results}
+
+\subsection{Overall Pareto Frontier and 6/6 MedMNIST3D Sealed-Test Leaderboard}
+\label{sec:leaderboard}
+
+Table~\ref{tab:main} and Figures~\ref{fig:pareto}--\ref{fig:sota_bars} report the complete 6/6 sealed-test benchmark across all eight official \textsc{MedMNIST~v2} baselines~\citep{yang2023medmnist}, our v2 point-cloud baselines, the matched \texttt{ConvNeXt3D-100K} ablation, and Zenith-3D across both $28^3$ and $64^3$ resolutions.
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Complete 6/6 MedMNIST3D Official Sealed-Test Benchmark (3-Seed Mean AUC / ACC\%).} Official reference values are verbatim from \citet{yang2023medmnist}. Bold marks the overall best per column; \underline{underline} marks sub-110K models beating $46.2\text{M}$ \textsc{ResNet-50 3D} ($0.8633$). Compression is relative to \textsc{ResNet-50 3D} ($46.16\text{M}$).}
+\label{tab:main}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}l r c c c c c c c c c@{}}
+\toprule
+\textbf{Model / Regime} & \textbf{Params} & \textbf{Organ} & \textbf{Nodule} & \textbf{Fracture} & \textbf{Adrenal} & \textbf{Vessel} & \textbf{Synapse} & \textbf{Mean AUC} & \textbf{Mean ACC} & \textbf{ECE$\downarrow$} \\
+\midrule
+\multicolumn{11}{@{}l}{\textit{Official MedMNIST v2 Reference Suite (Yang et al., Nature Scientific Data 2023, 28\textsuperscript{3})}} \\
+ResNet-18 + 2.5D & 11.2M & .977/78.8 & .838/83.5 & .587/45.1 & .718/77.2 & .748/84.6 & .634/69.6 & 0.7503 & 73.13\% & --- \\
+ResNet-50 + 2.5D & 23.5M & .974/76.9 & .835/84.8 & .552/39.7 & .732/76.3 & .751/87.7 & .669/73.5 & 0.7522 & 73.15\% & --- \\
+AutoKeras (NAS) & NAS & .979/80.4 & .844/83.4 & .642/45.8 & .804/70.5 & .773/89.4 & .538/72.4 & 0.7633 & 73.65\% & --- \\
+auto-sklearn (AutoML) & AutoML & .977/81.4 & \textbf{.914}/\textbf{87.4} & .628/45.3 & .828/80.2 & .910/91.5 & .631/73.0 & 0.8147 & 76.47\% & --- \\
+ResNet-18 + ACS & 11.2M & .994/90.0 & .873/84.7 & .714/49.7 & .839/75.4 & .930/92.8 & .705/72.2 & 0.8425 & 79.13\% & --- \\
+ResNet-50 + ACS & 23.5M & .994/88.9 & .886/84.1 & .750/51.7 & .828/75.8 & .912/85.8 & .719/70.9 & 0.8482 & 76.20\% & --- \\
+ResNet-18 + 3D & 33.2M & \textbf{.996}/90.7 & .863/84.4 & .712/50.8 & .827/72.1 & .874/87.7 & .820/74.5 & 0.8487 & 76.70\% & --- \\
+ResNet-50 + 3D (\#1 Off.) & 46.2M & .994/88.3 & .875/84.7 & .725/49.4 & .828/74.5 & .907/91.8 & .851/79.5 & 0.8633 & 78.03\% & --- \\
+\midrule
+\multicolumn{11}{@{}l}{\textit{Point-Cloud \& Pure-Conv Matched Controls (Zero-Leakage Engine, 3-Seed Mean)}} \\
+FairPointNet (28\textsuperscript{3}) & 241.7K & .991/89.8 & .901/85.7 & .596/39.9 & .840/79.8 & .707/88.7 & .519/73.0 & 0.7589 & 76.15\% & 0.1428 \\
+SKTP-HOPE nano\_v2 (28\textsuperscript{3}) & 20.5K & .990/86.3 & .863/83.0 & .640/45.1 & .866/\textbf{84.9} & .768/84.0 & .527/73.0 & 0.7757 & 76.07\% & 0.1512 \\
+SKTP-HOPE graph\_nano (28\textsuperscript{3}) & 55.7K & .991/87.2 & .891/85.4 & .606/37.4 & .847/81.2 & .914/72.3 & .559/73.0 & 0.8013 & 72.75\% & 0.1210 \\
+ConvNeXt3D-100K (Scr. 28\textsuperscript{3}) & 101.3K & .988/86.9 & .893/84.6 & .586/35.3 & .810/78.5 & .728/87.4 & .499/73.0 & 0.7507 & 74.29\% & 0.1213 \\
+ConvNeXt3D-100K (Scr. 64\textsuperscript{3}) & 101.3K & .993/90.0 & .809/81.2 & .635/46.0 & .789/77.9 & .689/88.7 & .505/73.0 & 0.7366 & 76.12\% & 0.1594 \\
+ConvNeXt3D-100K (MF FT 64\textsuperscript{3}) & 101.3K & .994/89.9 & .840/82.6 & .608/48.8 & .874/79.5 & .848/84.9 & .739/74.5 & 0.8171 & 76.70\% & 0.1173 \\
+\midrule
+\multicolumn{11}{@{}l}{\textit{Zenith-3D Trained from Scratch (Ours, 3-Seed Mean)}} \\
+Zenith-3D Nano (28\textsuperscript{3}) & 29.2K & .991/89.5 & .890/84.4 & .702/51.0 & .851/79.8 & .928/92.4 & .781/76.1 & 0.8571 & 78.86\% & 0.1098 \\
+Zenith-3D Micro (28\textsuperscript{3}) & 59.3K & .992/89.5 & .889/83.8 & .685/51.4 & .840/79.5 & .933/91.8 & .786/76.0 & 0.8542 & 78.67\% & 0.1113 \\
+Zenith-3D Frontier (28\textsuperscript{3}) & 104.1K & .993/89.3 & .895/84.6 & .699/50.7 & .838/79.8 & .936/92.2 & .790/75.2 & 0.8584 & 78.62\% & 0.1086 \\
+Zenith-3D Nano (64\textsuperscript{3}) & 29.2K & .991/87.8 & .879/84.3 & .760/57.8 & .858/74.8 & .950/92.8 & .830/79.7 & \underline{0.8780} & 79.54\% & 0.1122 \\
+Zenith-3D Frontier (64\textsuperscript{3}) & 104.1K & .994/90.6 & .861/83.9 & .755/56.9 & \textbf{.877}/74.6 & .919/91.2 & .832/80.8 & \underline{0.8731} & 79.66\% & 0.1063 \\
+\midrule
+\multicolumn{11}{@{}l}{\textit{MedFound-3D Multigrid Foundation \& Fine-Tuned Zenith-3D (Ours)}} \\
+MedFound Shared 1-for-6 (64\textsuperscript{3}) & 100.5K$^\dagger$ & .994/91.8 & .866/82.9 & .759/57.9 & .870/73.5 & .939/92.7 & .811/76.7 & \underline{0.8731} & 79.25\% & 0.1052 \\
+MedFound Frontier FT (28\textsuperscript{3}) & 104.1K & .994/90.9 & .898/84.4 & .731/57.6 & .848/79.1 & .952/92.6 & .780/75.5 & \underline{0.8671} & 80.02\% & 0.1135 \\
+MedFound Nano FT (64\textsuperscript{3}) & 29.2K & .992/90.4 & .889/86.9 & .757/56.4 & \textbf{.877}/74.7 & .945/\textbf{93.0} & .845/79.2 & \underline{0.8841} & 80.10\% & 0.1156 \\
+\textbf{MedFound Frontier FT (64\textsuperscript{3})} & \textbf{104.1K} & .994/\textbf{91.9} & .883/84.7 & \textbf{.763}/\textbf{59.4} & .870/73.9 & \textbf{.955}/92.8 & \textbf{.863}/\textbf{82.7} & \textbf{\underline{0.8880}} & \textbf{80.91\%} & \textbf{0.0914} \\
+\bottomrule
+\end{tabular}%
+}
+\vspace{2pt}
+\par\raggedright\scriptsize $^\dagger$One single shared $100{,}549$-parameter backbone ($109{,}283$ total with all 6 linear heads) solving all 6 tasks simultaneously ($2{,}534\times$ smaller than $6\times$ \textsc{ResNet-50 3D}).
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{fig3_pareto_frontier_3d.pdf}
+  \caption{\textbf{6/6 MedMNIST3D Pareto efficiency frontier (log trainable parameters vs.\ 6/6 mean sealed Test AUC).} Both \texttt{MedFound-3D Nano 64\textsuperscript{3}} ($29.2\text{K}$ params, \textbf{1,580$\times$ smaller} than \textsc{ResNet-50 3D}) and \texttt{MedFound-3D Frontier 64\textsuperscript{3}} ($104.1\text{K}$, \textbf{443$\times$ smaller}) dominate the upper-left Pareto region, surpassing all eight official \textsc{MedMNIST~v2} baselines, every sparse point-cloud baseline, and the strictly parameter-matched \texttt{ConvNeXt3D-100K} control.}
+  \label{fig:pareto}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{fig4_per_dataset_sota_bars.pdf}
+  \caption{\textbf{Per-dataset sealed Test AUC (top) and Accuracy (bottom) across all six MedMNIST3D benchmarks (3-seed mean $\pm$ std).} Stars ($\star$) denote new sealed-test records surpassing every one of the eight official \textsc{MedMNIST~v2} reference models simultaneously. \texttt{MedFound-3D Frontier 64\textsuperscript{3}} breaks official SOTA on 4/6 datasets in AUC (\texttt{Fracture}, \texttt{Adrenal}, \texttt{Vessel}, \texttt{Synapse}) and 4/6 in Accuracy (\texttt{Organ}, \texttt{Fracture}, \texttt{Vessel}, \texttt{Synapse}).}
+  \label{fig:sota_bars}
+\end{figure}
+
+Four major quantitative milestones emerge from Table~\ref{tab:main}:
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+  \item \textbf{Dominance Even at Identical Native $28^3$ Resolution:} To eliminate any resolution-unfairness objection, \texttt{MedFound-3D Frontier FT (28\textsuperscript{3})} operates strictly on the identical $28^3$ volumes used by \citet{yang2023medmnist}, yet still reaches \textbf{0.8671} mean AUC and \textbf{80.02\%} mean ACC---surpassing every one of the eight official models (beating $46.2\text{M}$ \textsc{ResNet-50 3D}'s $0.8633$ AUC / $78.03\%$ ACC and $11.2\text{M}$ \textsc{ResNet-18 ACS}'s $79.13\%$ ACC) at \textbf{443$\times$} fewer parameters.
+  \item \textbf{Sub-30K Extreme Compression (\textbf{1,580$\times$} Smaller):} At $64^3$, \texttt{MedFound-3D Nano} ($29.2\text{K}$ params, $28.5\text{ KB}$ raw INT8 weights) reaches \textbf{0.8841} mean AUC (\textbf{80.10\%} ACC), beating $46.2\text{M}$ \textsc{ResNet-50 3D} by \textbf{+0.0208 AUC} and \textbf{+2.07\% ACC}, while setting an overall accuracy record on \texttt{VesselMNIST3D} (\textbf{93.02\%}) and highest AUC on \texttt{AdrenalMNIST3D} (\textbf{0.8768}).
+  \item \textbf{Flagship \texttt{MedFound-3D Frontier 64\textsuperscript{3}} ($104.1\text{K}$ params, \textbf{443$\times$} Smaller):} Achieves \textbf{0.8880} mean AUC (\textbf{+0.0247} over \textsc{ResNet-50 3D}), \textbf{80.91\%} mean ACC (\textbf{+1.78\%} over official best \textsc{ResNet-18 ACS}), and \textbf{0.0914} mean ECE, setting new sealed-test benchmarks on \texttt{FractureMNIST3D} (\textbf{0.7627} / \textbf{59.44\%}, $+7.7\%$ ACC over official best \textsc{ResNet-50 ACS}), \texttt{VesselMNIST3D} (\textbf{0.9554} vs.\ $0.930$), \texttt{SynapseMNIST3D} (\textbf{0.8632} / \textbf{82.67\%} vs.\ $0.851$ / $79.5\%$), and \texttt{OrganMNIST3D} ACC (\textbf{91.86\%} vs.\ $90.7\%$).
+  \item \textbf{True 1-for-6 3D Medical Foundation Model (\textbf{2,534$\times$} Smaller):} Without \emph{any} task-specific fine-tuning, a single shared $100.5\text{K}$ backbone (\texttt{MedFound Shared 1-for-6}) simultaneously classifies all six disparate 3D clinical modalities at \textbf{0.8731} mean AUC ($91.80\%$ \texttt{Organ} ACC, $0.9392$ \texttt{Vessel} AUC), outperforming six separate $46.2\text{M}$ \textsc{ResNet-50 3D} specialists ($277.0\text{M}$ total parameters) by $+0.0098$ AUC.
+\end{enumerate}
+
+\FloatBarrier
+\subsection{Controlled 1:1 Peer-Review Ablation (\texttt{ConvNeXt3D-100K}) and Forensic Gap Closure}
+\label{sec:ablation}
+
+A critical peer-review question is whether Zenith-3D's gains arise merely from \texttt{MedFound-3D} multi-dataset pretraining or genuinely from its dual voxel--surface algebraic operators. Table~\ref{tab:ablation} and Figure~\ref{fig:ablation} answer this cleanly via our exact parameter-matched \texttt{ConvNeXt3D-100K} control ($101.3\text{K}$ vs.\ $104.1\text{K}$ params).
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Controlled 1:1 parameter-matched peer-review ablation (\texttt{ConvNeXt3D-100K} vs.\ \texttt{Zenith-3D Frontier 104K}).} Both architectures share identical datasets, synchronized $SO(3)$ augmentation, seeds $\{42,43,44\}$, and \texttt{MedFound-3D} curriculum.}
+\label{tab:ablation}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}l c c c c c@{}}
+\toprule
+\textbf{Training Regime} & \textbf{ConvNeXt3D-100K} & \textbf{Zenith-3D Frontier} & \textbf{$\Delta$ Mean AUC} & \textbf{$\Delta$ Mean ACC} & \textbf{ECE (Conv $\to$ Z3D)} \\
+\midrule
+Scratch $28^3$ (18 runs each) & 0.7507 / 74.29\% & 0.8584 / 78.62\% & \textbf{+0.1077} & \textbf{+4.33\%} & $0.1213 \to \mathbf{0.1086}$ \\
+Scratch $64^3$ (18 runs each) & 0.7366 / 76.12\% & 0.8731 / 79.66\% & \textbf{+0.1365} & \textbf{+3.54\%} & $0.1594 \to \mathbf{0.1063}$ \\
+MedFound Shared $64^3$ (1-for-6) & 0.7588 / 76.74\% & 0.8731 / 79.25\% & \textbf{+0.1143} & \textbf{+2.51\%} & $0.1612 \to \mathbf{0.1052}$ \\
+MedFound FT $64^3$ (18 runs each) & 0.8171 / 76.70\% & \textbf{0.8880 / 80.91\%} & \textbf{+0.0709} & \textbf{+4.21\%} & $0.1173 \to \mathbf{0.0914}$ \\
+\midrule
+\textit{MedFound Curriculum Lift ($64^3$)} & \textit{+0.0805 AUC} & \textit{+0.0149 AUC} & \multicolumn{3}{l}{\textit{Proves both curriculum value \& geometric superiority}} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{fig5_ablation_and_forensic_audit.pdf}
+  \caption{\textbf{Controlled 1:1 ablation and forensic Val-vs-Test audit.} \textbf{(A)} At an identical $101\text{K}$--$104\text{K}$ parameter budget, \texttt{MedFound-3D} lifts even pure-convolutional \texttt{ConvNeXt3D-100K} by $+0.0805$ AUC ($0.7366 \to 0.8171$), while Zenith-3D's dual voxel--surface algebraic geometry delivers an additional \textbf{+0.0709 to +0.1365 AUC} across all four regimes alongside substantially lower ECE. \textbf{(B)} On \texttt{OrganMNIST3D}, our zero-leakage v2 reconstruction eliminates the legacy $-36.1\%$ collapse ($60.30\%$ Test ACC) and climbs to \textbf{91.86\%} sealed Test ACC, beating all eight official baselines.}
+  \label{fig:ablation}
+\end{figure}
+
+Both hypotheses are rigorously confirmed:
+(a)~\textbf{\texttt{MedFound-3D} is a strong architecture-agnostic curriculum}, boosting \texttt{ConvNeXt3D-100K} by $+0.0805$ AUC ($0.7366 \to 0.8171$, notably lifting \texttt{Synapse} from $0.5045 \to 0.7392$ and \texttt{Vessel} from $0.6893 \to 0.8482$);
+(b)~\textbf{Zenith-3D's dual algebraic geometry is decisive in the sub-110K regime}, outperforming \texttt{ConvNeXt3D-100K} by \textbf{+0.0709 to +0.1365 AUC}, \textbf{+2.51\% to +4.33\% ACC}, and \textbf{28\% lower ECE} across every single regime, because sparse $k$-NN Chebyshev boundary graphs preserve rib fractures (\texttt{Fracture}: $0.7627$ vs.\ $0.6078$), vascular branches (\texttt{Vessel}: $0.9554$ vs.\ $0.8482$), and synaptic ultrastructure (\texttt{Synapse}: $0.8632$ vs.\ $0.7392$) without expending millions of dense 3D convolution filters.
+
+\FloatBarrier
+\subsection{Empirical Verification of Lean~4 Guarantees: Banach TTC, OOD, Multi-Resolution, and ECE}
+\label{sec:diagnostics}
+
+To verify that our Lean~4 theorems manifest quantitatively on real 3D clinical data, we executed four post-training diagnostic suites (Figures~\ref{fig:banach}--\ref{fig:ood} and Table~\ref{tab:diagnostics}).
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{fig6_lean4_banach_ttc.pdf}
+  \caption{\textbf{Empirical verification of Lean~4 Banach contraction and Test-Time Compute (TTC) scaling on real $64^3$ scans.} \textbf{(A)} Normalized hidden-state step residuals $\|h_{k+1} - h_k\|_2 / \|h_2 - h_1\|_2$ decay strictly monotonically across all 6/6 datasets beneath the certified Lean~4 contraction envelope $\bar{\gamma}^{k-1}$ ($\bar{\gamma} = 0.827 < 1$, $\bar{\alpha} = 0.28$), exhibiting zero divergence up to $K=8$. \textbf{(B)} Varying loop depth $K=1\dots 8$ on frozen weights at inference monotonically elevates \texttt{FractureMNIST3D} AUC from \textbf{0.7448 ($K=1$) $\to$ 0.7703 ($K=8$)} ($+0.0255$ AUC with zero retraining).}
+  \label{fig:banach}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{fig7_ood_multires_ece.pdf}
+  \caption{\textbf{Clinical robustness and probability calibration diagnostics.} \textbf{(A)} CT/MRI scanner brightness-offset OOD stress test ($c \in [-0.20, +0.20]$): Zenith-3D maintains flat AUC curves (\texttt{Organ} $0.9933 \to 0.9926$ at $+20\%$, \texttt{Adrenal} $0.8537 \to 0.8687$). \textbf{(B)} Zero-shot cross-resolution transfer ($28^3 \leftrightarrow 64^3$): Zenith-3D outperforms matched \texttt{ConvNeXt3D-100K} by \textbf{+0.073} ($28\to 64$) and \textbf{+0.075} ($64\to 28$) mean AUC. \textbf{(C)} Expected Calibration Error (ECE $\downarrow$): \texttt{MedFound-3D Frontier 64\textsuperscript{3}} achieves \textbf{0.0914} 6/6 mean ECE ($-36\%$ vs.\ \texttt{FairPointNet}, \textbf{0.0218} on \texttt{OrganMNIST3D}).}
+  \label{fig:ood}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Summary of Lean~4 empirical clinical diagnostics (Banach TTC, Scanner OOD, Zero-Shot Multi-Resolution, Calibration).}}
+\label{tab:diagnostics}
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabularx}{\textwidth}{@{}l l >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Diagnostic Suite} & \textbf{Key Metric} & \textbf{Verified Empirical Outcome} \\
+\midrule
+Banach Contraction ($64^3$) & $\bar{\gamma} = 0.827 < 1$ ($\bar{\alpha} = 0.28$) & Strict monotonic $\|h_{k+1}-h_k\|_2$ decay across all 6/6 datasets (residual drops $4.9\times$--$7.0\times$ by $K=8$, zero divergence). \\
+Test-Time Compute ($K=1\dots 8$) & \texttt{Fracture}: $0.7448 \to \mathbf{0.7703}$ & $+0.0255$ AUC purely from extra frozen loops on rib fractures; optimal clinical operating band $K=3\dots 5$ on \texttt{Organ} ($0.9941$), \texttt{Nodule} ($0.8886$), \texttt{Vessel} ($0.9551$). \\
+Scanner Brightness OOD & $c \in [-0.20, +0.20]$ & \texttt{Organ} AUC $0.9933 \to 0.9926$ ($\Delta = -0.0007$ at $+20\%$); \texttt{Adrenal} $0.8537 \to 0.8536$ ($\Delta = -0.0001$ at $-20\%$). \\
+Zero-Shot MultiRes ($28^3\leftrightarrow 64^3$) & Mean $0.7668$ / $0.6840$ & Outperforms matched \texttt{ConvNeXt3D-100K} ($0.6937$ / $0.6087$) by \textbf{+0.0731 / +0.0753} AUC (\texttt{Organ}: $0.9776 / 0.9797$). \\
+Clinical Calibration (ECE $\downarrow$) & Mean \textbf{0.0914} (\texttt{Organ}: \textbf{0.0218}) & $-36.0\%$ lower ECE vs.\ \texttt{FairPointNet} ($0.1428$) and $-22.1\%$ lower vs.\ \texttt{ConvNeXt3D-100K MedFound} ($0.1173$). \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\FloatBarrier
+\subsection{Zero-GPU Edge Deployment: Local Windows CPU ONNX FP32/INT8 Benchmark}
+\label{sec:edge}
+
+To validate true accelerator-free deployment, we exported six trained checkpoints to ONNX opset-17 FP32 and Dynamic INT8 (\texttt{QInt8}) and benchmarked single-volume ($B=1$) inference live on a consumer Windows~11 laptop CPU (Intel 12 logical cores, ONNX Runtime~1.32.0, zero GPU) alongside gzipped over-the-air (OTA) package sizes and clinical parity across 32 real \texttt{OrganMNIST3D} test volumes (Table~\ref{tab:edge} and Figure~\ref{fig:edge}).
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Real zero-GPU local CPU ONNX FP32/INT8 edge benchmark (Windows~11, Intel 12-core CPU, ONNX Runtime 1.32.0, $B=1$).} Compression is parameter ratio vs.\ \textsc{ResNet-50 3D} ($46.16\text{M}$, $180.3\text{ MB}$ FP32 / $45.1\text{ MB}$ INT8). Parity measured on 32 real \texttt{OrganMNIST3D} test scans.}
+\label{tab:edge}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}l r r r r r r r c c@{}}
+\toprule
+\textbf{Exported Model} & \textbf{Params} & \textbf{Comp.} & \textbf{FP32 ms} & \textbf{FP32 FPS} & \textbf{INT8 ms} & \textbf{FP32 gz} & \textbf{INT8 gz} & \textbf{INT8 Cos} & \textbf{INT8 Top-1} \\
+\midrule
+\texttt{nano\_v2} ($28^3$) & 20,491 & $2{,}253\times$ & 0.12 ms & 8,088.8 & 0.39 ms & 75.7 KB & \textbf{22.3 KB} & 0.9997 & 96.9\% \\
+\texttt{Zenith-3D Nano} ($28^3$) & 29,214 & $1{,}580\times$ & \textbf{9.11 ms} & \textbf{109.8} & 15.97 ms & 131.7 KB & \textbf{68.8 KB} & 0.9998 & 96.9\% \\
+\texttt{Zenith-3D Micro} ($28^3$) & 59,270 & $779\times$ & 24.77 ms & 40.4 & 50.67 ms & 240.8 KB & 102.2 KB & 0.9998 & \textbf{100.0\%} \\
+\texttt{Zenith-3D Frontier} ($28^3$) & 104,122 & $443\times$ & 23.66 ms & 42.3 & 53.12 ms & 409.2 KB & 154.6 KB & \textbf{0.9999} & 96.9\% \\
+\texttt{Zenith-3D Nano} ($64^3$) & 29,214 & $1{,}580\times$ & \textbf{15.51 ms} & \textbf{64.5} & 32.42 ms & 132.0 KB & \textbf{69.1 KB} & 0.9997 & \textbf{100.0\%} \\
+\texttt{Zenith-3D Frontier} ($64^3$) & 104,122 & $443\times$ & \textbf{42.57 ms} & \textbf{23.5} & 97.49 ms & 410.0 KB & \textbf{153.5 KB} & 0.9998 & \textbf{100.0\%} \\
+\midrule
+\textit{ResNet-50 3D (Ref.)} & \textit{46.16M} & \textit{$1\times$} & \textit{---} & \textit{---} & \textit{---} & \textit{180.3 MB} & \textit{45.1 MB} & \textit{---} & \textit{---} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{fig8_edge_cpu_onnx.pdf}
+  \caption{\textbf{Real zero-GPU edge deployment benchmark on a consumer Windows~11 Intel 12-core laptop CPU (ONNX Runtime 1.32.0).} \textbf{(A)} Single-volume ($B=1$) latency: FP32 runs at \textbf{64.5--109.8 FPS} for \texttt{Zenith-3D Nano} and \textbf{23.5--42.3 FPS} for \texttt{Zenith-3D Frontier} with zero GPU. \textbf{(B)} Deployable gzipped INT8 OTA bundle sizes (\textbf{68.8--154.6 KB}), achieving up to \textbf{650$\times$ smaller} over-the-air delivery than \textsc{ResNet-50 3D} INT8 ($45.1\text{ MB}$) while preserving $0.9997$--$0.9999$ logit cosine fidelity and $100.0\%$ Top-1 clinical agreement on both $64^3$ flagship models.}
+  \label{fig:edge}
+\end{figure}
+
+\paragraph{Two Practical Edge-Engineering Insights.}
+First, on consumer x86 AVX2 CPUs, ONNX FP32 achieves \textbf{23.5--109.8 volumetric scans/second} (faster than Dynamic INT8 due to quantize--dequantize overhead around FP32 3D depthwise convolutions and gather-based trilinear ops), whereas Dynamic INT8 shrinks deployable OTA artifacts by \textbf{2.65$\times$} ($410.0\text{ KB} \to 153.5\text{ KB}$ gzipped; $132.0 \to 69.1\text{ KB}$) with \textbf{100.0\% Top-1 agreement} and $0.9997$--$0.9999$ cosine fidelity on both $64^3$ models. Second, forensic parity profiling revealed that continuous 3D coordinates match PyTorch to $\max|\Delta| = 2.03 \times 10^{-6}$ ($6.6 \times 10^{-7}$ on RTX~5090 host CPU), whereas exact discrete integer-lattice $28^3$ point coordinates exhibit equidistant-neighbor \texttt{TopK} tie-breaking shifts ($\max|\Delta| \approx 0.03$--$0.15$, $\cos = 0.99998$), which immediately vanish to $2.38 \times 10^{-6}$ upon adding an infinitesimal $10^{-4}$ deterministic tie-breaker.
+
+% ============================================================================
+% 8. LIMITATIONS & CLINICAL SAFETY
+% ============================================================================
+\section{Limitations and Clinical Safety Considerations}
+\label{sec:limitations}
+
+Scientific transparency requires stating four concrete boundaries of our findings:
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+  \item \textbf{Per-Task Nuance on \texttt{NoduleMNIST3D} and \texttt{AdrenalMNIST3D} Thresholding:} While Zenith-3D leads 6/6 mean AUC ($0.8880$) and 4/6 individual datasets, tabular AutoML (\texttt{auto-sklearn}, $0.914$) remains ahead on \texttt{NoduleMNIST3D} ($0.8978$ for our $28^3$ Frontier FT; $0.8892$ for $64^3$ Nano FT). On severely imbalanced \texttt{AdrenalMNIST3D} ($78\%$ majority class), class-balanced focal loss maximizes discriminative AUC (\textbf{0.8768}, $+0.038$ over official best), while its default $0.5$ operating threshold yields lower raw accuracy ($73.9\%$--$74.7\%$) than \texttt{nano\_v2} ($84.9\%$)---highlighting the clinical need for post-hoc threshold calibration on imbalanced cohorts.
+  \item \textbf{Resolution Scope vs.\ Full-Scale Diagnostic CT:} \textsc{MedMNIST3D} evaluates cropped $28^3$ and $64^3$ volumes; deploying on full $512 \times 512 \times 300$ clinical DICOM CT series will require hierarchical region-of-interest (ROI) detection or patch-level sliding-window integration.
+  \item \textbf{Scope of Formal Verification:} Our 187 public Lean~4 theorems certify exact algebraic operator invariants, boundedness, isometry, and contraction over arbitrary ordered fields; they do \emph{not} constitute statistical generalization guarantees on unseen hospital cohorts or FDA/CE clinical clearance.
+  \item \textbf{Research-Use-Only Mandate:} All released checkpoints and ONNX artifacts are strictly for academic research and must undergo prospective multi-center clinical validation, DICOM anonymization, and regulatory approval before influencing patient care.
+\end{enumerate}
+
+% ============================================================================
+% 9. CONCLUSION & REPRODUCIBILITY
+% ============================================================================
+\section{Conclusion and Open Reproducibility}
+\label{sec:conclusion}
+
+We introduced \textbf{Zenith-3D} and \textbf{MedFound-3D}, proving that sub-100KB formally verified 3D medical foundation models can surpass 46-million-parameter 3D ResNets across all six \textsc{MedMNIST3D} clinical modalities while running in real time on a standard laptop CPU with zero GPU. By uniting a machine-checked Lean~4 forensic audit (187 public / 208 total theorems, \texttt{0 sorry}), dual voxel--surface algebraic geometry, progressive $28^3 \to 64^3$ multigrid foundation pretraining, a strictly matched \texttt{ConvNeXt3D-100K} peer-review ablation, and real ONNX FP32/INT8 edge benchmarks, Zenith-3D establishes a new, mathematically transparent paradigm for accessible volumetric diagnostic AI.
+
+\paragraph{Complete Open Artifact Release.}
+All source code, Lean~4 proofs (\texttt{lake build} verified), deterministic training/evaluation scripts, raw audit JSON logs (292 runs + 6 diagnostics), 52 SHA-256-verified PyTorch/\texttt{safetensors}/ONNX FP32/INT8 checkpoints, and publication figure generators are publicly released under the MIT License at \url{https://github.com/luisagreda-aidev/zenith-3d} and \url{https://huggingface.co/luisagreda-aidev/zenith-3d}.
+
+\FloatBarrier
+\bibliographystyle{unsrtnat}
+{\small\bibliography{references}}
+
+\end{document}

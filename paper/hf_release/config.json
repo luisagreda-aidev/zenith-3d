@@ -3,6 +3,8 @@
   "author": "Luis Eduardo Agreda Gonzalez",
   "affiliation": "1Quant Labs",
   "orcid": "0009-0005-0761-9337",
+  "zenodo_doi": "10.5281/zenodo.25175776",
+  "github_url": "https://github.com/luisagreda-aidev/zenith-3d",
   "lean4_theorems_public": 187,
   "lean4_theorems_total": 208,
   "lean4_sorry": 0,

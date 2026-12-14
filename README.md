@@ -2,6 +2,7 @@
 
 **Dual Voxel--Surface Algebraic Cells, 187 Lean 4 Theorems, and 1,580x Compression Beyond 46M-Parameter 3D ResNets Without GPUs**
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25175776.svg)](https://doi.org/10.5281/zenodo.25175776)
 [![Lean 4.36.0](https://img.shields.io/badge/Lean%204.36.0-187%20Public%20%2F%20208%20Total%20%7C%200%20sorry-059669.svg)](formal_lean/SKTPMath/Verification.lean)
 [![MedMNIST3D 6/6](https://img.shields.io/badge/MedMNIST3D%206%2F6-0.8880%20AUC%20%7C%2080.91%25%20ACC-1d4ed8.svg)](results/medmnist3d_238_runs.json)
 [![Edge CPU ONNX](https://img.shields.io/badge/Zero--GPU%20CPU-64.5--109.8%20FPS%20%7C%2069%20KB%20INT8-0284c7.svg)](results/edge_cpu_onnx_benchmark.json)
@@ -10,7 +11,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-0f172a.svg)](LICENSE)
 
 **Author:** Luis Eduardo Agreda Gonzalez (`1Quant Labs`, Caracas, Venezuela · ORCID [`0009-0005-0761-9337`](https://orcid.org/0009-0005-0761-9337))
-**Preprint Manuscripts (PDF):** [English Edition (18 pp.)](paper/latex/zenith3d_paper_en.pdf) | [Edición en Español (19 pp.)](paper/latex/zenith3d_paper_es.pdf)
+**Preprint DOI (Zenodo):** [`10.5281/zenodo.25175776`](https://doi.org/10.5281/zenodo.25175776) · [English Edition (18 pp.)](paper/latex/zenith3d_paper_en.pdf) | [Edición en Español (19 pp.)](paper/latex/zenith3d_paper_es.pdf)
 **Pretrained Weights & Edge ONNX Bundle:** [`huggingface.co/luisagreda-aidev/zenith-3d`](https://huggingface.co/luisagreda-aidev/zenith-3d)
 **Companion 2D Framework:** [Zenith-MedFound (`doi:10.5281/zenodo.25131443`)](https://doi.org/10.5281/zenodo.25131443)
 
@@ -138,7 +139,8 @@ zenith-3d/
   title     = {Zenith-3D: Sub-100KB Formally Verified 3D Medical Foundation Models via Dual Voxel--Surface Algebraic Cells, 187 Lean 4 Theorems, and Multigrid Pretraining},
   author    = {Agreda Gonzalez, Luis Eduardo},
   year      = {2026},
-  publisher = {1Quant Labs / HuggingFace Hub},
+  doi       = {10.5281/zenodo.25175776},
+  publisher = {Zenodo},
   url       = {https://github.com/luisagreda-aidev/zenith-3d}
 }
 ```

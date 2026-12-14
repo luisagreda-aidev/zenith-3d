@@ -23,6 +23,7 @@ tags:
 
 # Zenith-3D: Sub-100KB Formally Verified 3D Medical Foundation Models
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25175776.svg)](https://doi.org/10.5281/zenodo.25175776)
 [![GitHub](https://img.shields.io/badge/GitHub-luisagreda--aidev%2Fzenith--3d-181717?logo=github)](https://github.com/luisagreda-aidev/zenith-3d)
 [![Lean 4.36.0](https://img.shields.io/badge/Lean%204-187%20Public%20%2F%20208%20Total%20%7C%200%20sorry-059669.svg)](https://github.com/luisagreda-aidev/zenith-3d/blob/main/formal_lean/SKTPMath/Verification.lean)
 [![Edge CPU ONNX](https://img.shields.io/badge/Zero--GPU%20CPU-64.5--109.8%20FPS%20%7C%2069%20KB%20INT8-0284c7.svg)](onnx/edge_cpu_onnx_benchmark.json)
@@ -32,7 +33,7 @@ tags:
 **Official pretrained weights, 6/6 MedMNIST3D specialist checkpoints, matched `ConvNeXt3D-100K` ablation weights, and zero-GPU ONNX FP32/INT8 edge artifacts** for **Zenith-3D** (*Zenith-3D: Sub-100KB Formally Verified 3D Medical Foundation Models — Dual Voxel--Surface Algebraic Cells, 187 Lean 4 Theorems, and 1,580x Compression Beyond 46M-Parameter 3D ResNets Without GPUs*).
 
 - **Author:** Luis Eduardo Agreda Gonzalez (`1Quant Labs`, Caracas, Venezuela · ORCID [`0009-0005-0761-9337`](https://orcid.org/0009-0005-0761-9337))
-- **Manuscript (18 pp. PDF included in this repo):** [`zenith3d_paper_en.pdf`](zenith3d_paper_en.pdf)
+- **Preprint (Zenodo DOI):** [`10.5281/zenodo.25175776`](https://doi.org/10.5281/zenodo.25175776) ([English 18 pp. PDF](zenith3d_paper_en.pdf) | [Español 19 pp. PDF](zenith3d_paper_es.pdf))
 - **Source Code & 187 Lean 4 Proofs:** [`github.com/luisagreda-aidev/zenith-3d`](https://github.com/luisagreda-aidev/zenith-3d)
 - **Companion 2D Framework:** [`Zenith-MedFound` (`doi:10.5281/zenodo.25131443`)](https://doi.org/10.5281/zenodo.25131443)
 

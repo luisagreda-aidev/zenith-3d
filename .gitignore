@@ -31,6 +31,7 @@ paper/hf_release/onnx/*.gz
 paper/hf_release/figures/
 paper/hf_release/results/
 paper/hf_release/*.pdf
+paper/zenodo_release/
 artifacts/
 outputs/
 checkpoints/

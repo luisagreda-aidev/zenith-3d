@@ -10,7 +10,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-0f172a.svg)](LICENSE)
 
 **Author:** Luis Eduardo Agreda Gonzalez (`1Quant Labs`, Caracas, Venezuela · ORCID [`0009-0005-0761-9337`](https://orcid.org/0009-0005-0761-9337))
-**Preprint Manuscript (18 pp. PDF):** [`paper/latex/zenith3d_paper_en.pdf`](paper/latex/zenith3d_paper_en.pdf)
+**Preprint Manuscripts (PDF):** [English Edition (18 pp.)](paper/latex/zenith3d_paper_en.pdf) | [Edición en Español (19 pp.)](paper/latex/zenith3d_paper_es.pdf)
 **Pretrained Weights & Edge ONNX Bundle:** [`huggingface.co/luisagreda-aidev/zenith-3d`](https://huggingface.co/luisagreda-aidev/zenith-3d)
 **Companion 2D Framework:** [Zenith-MedFound (`doi:10.5281/zenodo.25131443`)](https://doi.org/10.5281/zenodo.25131443)
 
